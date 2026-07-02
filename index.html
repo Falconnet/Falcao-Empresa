@@ -150,6 +150,7 @@
 
         <!-- Video Background -->
         <video
+            id="hero-video"
             class="absolute inset-0 w-full h-full object-cover z-0 opacity-70"
             src="assets/videos/falcon-rendered.mp4"
             autoplay
@@ -162,6 +163,11 @@
         <!-- Background Effects Overlay (optional to maintain some luxury tone & legibility) -->
         <div class="absolute inset-0 z-0 bg-dark-bg/40"></div>
         <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-dark-bg/60 to-dark-bg"></div>
+
+        <!-- Video Control Button -->
+        <button id="video-control-btn" class="absolute bottom-8 right-8 z-20 text-brand-gold/70 hover:text-brand-light bg-dark-bg/50 border border-brand-gold/20 hover:border-brand-gold hover:bg-brand-gold/10 p-3 rounded-full transition-all duration-300 backdrop-blur-sm shadow-glow-gold hover:shadow-[0_0_15px_rgba(212,175,55,0.4)]" aria-label="Pause Video">
+            <i class="fas fa-pause w-5 h-5 flex items-center justify-center"></i>
+        </button>
 
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center flex flex-col items-center">
             <!-- Text Content: Elegant & Imposing -->
@@ -1075,9 +1081,40 @@
         </div>
     </footer>
 
-    <!-- Intersection Observer for Scroll Animations -->
+    <!-- Intersection Observer for Scroll Animations & Video Control -->
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            // Video Control Logic
+            const video = document.getElementById('hero-video');
+            const videoBtn = document.getElementById('video-control-btn');
+            const icon = videoBtn?.querySelector('i');
+
+            if (video && videoBtn && icon) {
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+                if (prefersReducedMotion.matches) {
+                    video.removeAttribute('autoplay');
+                    video.pause();
+                    icon.classList.remove('fa-pause');
+                    icon.classList.add('fa-play');
+                    videoBtn.setAttribute('aria-label', 'Play Video');
+                }
+
+                videoBtn.addEventListener('click', () => {
+                    if (video.paused) {
+                        video.play();
+                        icon.classList.remove('fa-play');
+                        icon.classList.add('fa-pause');
+                        videoBtn.setAttribute('aria-label', 'Pause Video');
+                    } else {
+                        video.pause();
+                        icon.classList.remove('fa-pause');
+                        icon.classList.add('fa-play');
+                        videoBtn.setAttribute('aria-label', 'Play Video');
+                    }
+                });
+            }
+
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
