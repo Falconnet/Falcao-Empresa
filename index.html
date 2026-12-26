@@ -1,1162 +1,1322 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Falcão Nexus | Tecnologia Corporativa</title>
-    <meta name="description" content="Soluções de software, infraestrutura de dados e consultoria técnica.">
-    <link rel="icon" type="image/svg+xml" href="assets/images/falcon-icon.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Falcão Nexus | Engenharia de Software, Inteligência Empresarial &amp; Plataformas Proprietárias</title>
+  <meta name="description" content="Falcão Nexus Tecnologia projeta e opera plataformas críticas de Inteligência Empresarial, ESG Fiduciário (Nexus ESG 360), IA Aplicada (IA Gastronomia), Compliance Geoespacial e Sistemas Autônomos.">
+  <meta name="theme-color" content="#060607">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Falcão Nexus | Infraestrutura Digital &amp; Engenharia de Alta Performance">
+  <meta property="og:description" content="Construímos plataformas proprietárias e arquiteturas sob medida para decisões de alta consequência: Nexus ESG 360, IA Gastronomia, GastroData Brasil, Sentinel ESG, Nexus IoT Hub e J.A.R.V.I.S.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/images/falcon-icon.svg">
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        dark: {
-                            bg: '#050505',      // Fundo luxo principal
-                            surface: '#0A0A0A', // Cartões luxo
-                            surface2: '#121212',// Superfície secundária
-                            border: '#1A1A1A',  // Bordas
-                            input: '#000000'    // Inputs
-                        },
-                        brand: {
-                            gold: '#D4AF37',       // Ouro clássico
-                            light: '#F3E5AB',      // Ouro claro / Champagne
-                            dark: '#996515',       // Bronze
-                            accent: '#C5A059'      // Ouro accent
-                        }
-                    },
-                    boxShadow: {
-                        'glow-gold': '0 0 30px rgba(212, 175, 55, 0.1)',
-                        'glow-gold-strong': '0 0 30px rgba(212, 175, 55, 0.25)',
-                        'glow-white': '0 0 30px rgba(255, 255, 255, 0.05)'
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Typography: Cormorant Garamond + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        /* Scrollbar Personalizada */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050505;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1A1A1A;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #D4AF37;
-        }
-
-        .glass-nav {
-            background: rgba(5, 5, 5, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-        }
-
-        .card-gradient {
-            background: linear-gradient(145deg, #0A0A0A, #050505);
-        }
-        
-        .card-hover:hover {
-            border-color: rgba(212, 175, 55, 0.5);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 40px -10px rgba(212, 175, 55, 0.2);
-        }
-
-        /* Animação do Logo */
-        .logo-mark {
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .group:hover .logo-mark {
-            transform: scale(1.1) rotate(5deg);
-        }
-
-
-    </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="font-sans text-slate-300 bg-dark-bg antialiased selection:bg-brand-gold selection:text-black">
+<body>
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-24">
-                <!-- Logo Nova (Dark Mode Version) -->
-                <div class="flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo(0,0)">
-                    <img src="assets/images/falcon-icon.svg" class="h-8 w-auto logo-mark opacity-90 sepia-[0.3] hue-rotate-[-30deg] saturate-150 brightness-110" alt="Falcão Nexus Logo">
-                    
-                    <!-- Tipografia -->
-                    <div class="leading-tight">
-                        <span class="block font-serif text-white tracking-wider text-xl font-medium">FALCÃO NEXUS</span>
-                        <span class="block text-[10px] text-brand-gold font-bold tracking-[0.3em] uppercase glow-text">Tecnologia</span>
-                    </div>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar" aria-label="Navegação principal">
+    <div class="container navbar__inner">
+      <a href="#topo" class="brand" aria-label="Falcão Nexus Tecnologia — Início">
+        <img src="assets/images/falcon-icon.svg" alt="Emblema Falcão Nexus" class="brand__mark" width="34" height="34">
+        <span class="brand__text">
+          <span class="brand__name">FALCÃO NEXUS</span>
+          <span class="brand__sub">Tecnologia</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#portfolio" class="nav-link" data-nav-section="portfolio">Ecossistema</a></li>
+        <li><a href="#capacidades" class="nav-link" data-nav-section="capacidades">Capacidades</a></li>
+        <li><a href="#metodologia" class="nav-link" data-nav-section="metodologia">Metodologia</a></li>
+        <li><a href="#empresa" class="nav-link" data-nav-section="empresa">Tese</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#contato" class="btn btn--outline nav-cta" id="nav-cta-btn">
+          Iniciar Projeto
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg id="mobile-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
+        </svg>
+        <svg id="mobile-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" hidden>
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Fullscreen Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#portfolio" class="mobile-drawer__link">Ecossistema <span>01</span></a>
+    <a href="#capacidades" class="mobile-drawer__link">Capacidades <span>02</span></a>
+    <a href="#metodologia" class="mobile-drawer__link">Metodologia <span>03</span></a>
+    <a href="#empresa" class="mobile-drawer__link">Tese &amp; Empresa <span>04</span></a>
+    <a href="#contato" class="mobile-drawer__link">Contato Executivo <span>05</span></a>
+  </div>
+
+  <!-- Hero Section -->
+  <header id="topo" class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <video
+        id="hero-video"
+        class="hero__video"
+        src="assets/videos/falcon-rendered.mp4"
+        autoplay
+        loop
+        muted
+        playsinline>
+      </video>
+      <div class="hero__vignette"></div>
+    </div>
+
+    <button
+      id="video-control-btn"
+      class="hero__video-toggle"
+      type="button"
+      aria-label="Pausar vídeo de fundo"
+      aria-pressed="false">
+      <svg id="video-icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+      </svg>
+      <svg id="video-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" hidden>
+        <polygon points="6 4 20 12 6 20 6 4"/>
+      </svg>
+      <span id="video-control-label">Pausar</span>
+    </button>
+
+    <div class="container">
+      <div class="hero__content">
+        <div class="eyebrow">Falcão Nexus Tecnologia · Salvador, Brasil</div>
+
+        <h1 class="display-title hero__title">
+          Infraestrutura digital<br>
+          para decisões que<br>
+          <em>definem mercados.</em>
+        </h1>
+
+        <p class="hero__subtitle">
+          Projetamos e operamos plataformas proprietárias e sistemas críticos sob medida — conectando inteligência financeira, ESG fiduciário, IA generativa, compliance geoespacial e automação autônoma.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#portfolio" class="btn btn--primary" id="hero-cta-portfolio">
+            Explorar Ecossistema
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#contato" class="btn btn--outline" id="hero-cta-contact">
+            Conversar com Engenharia
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Interactive Portfolio Quick-Index -->
+    <div class="hero__index" aria-label="Índice rápido do portfólio">
+      <div class="container">
+        <div class="hero__index-grid">
+          <a href="#case-nexus-esg" class="hero__index-item">
+            <span class="hero__index-num">01 <span class="hero__index-live">● Live</span></span>
+            <span class="hero__index-name">Nexus ESG 360</span>
+            <span class="hero__index-tag">IFD™ · Risco &amp; Capital</span>
+          </a>
+          <a href="#case-ia-gastronomia" class="hero__index-item">
+            <span class="hero__index-num">02 <span class="hero__index-live">● Live</span></span>
+            <span class="hero__index-name">IA Gastronomia</span>
+            <span class="hero__index-tag">FoodTech · Caderno &amp; TACO</span>
+          </a>
+          <a href="#case-gastrodata" class="hero__index-item">
+            <span class="hero__index-num">03</span>
+            <span class="hero__index-name">GastroData Brasil</span>
+            <span class="hero__index-tag">PostGIS · EUDR &amp; TRACES</span>
+          </a>
+          <a href="#case-sentinel-esg" class="hero__index-item">
+            <span class="hero__index-num">04</span>
+            <span class="hero__index-name">Sentinel ESG</span>
+            <span class="hero__index-tag">Due Diligence &amp; SHA-256</span>
+          </a>
+          <a href="#case-nexus-iot" class="hero__index-item">
+            <span class="hero__index-num">05</span>
+            <span class="hero__index-name">Nexus IoT Hub</span>
+            <span class="hero__index-tag">MQTT · TimescaleDB · ESP32</span>
+          </a>
+          <a href="#case-jarvis" class="hero__index-item">
+            <span class="hero__index-num">06</span>
+            <span class="hero__index-name">J.A.R.V.I.S.</span>
+            <span class="hero__index-tag">Autonomous Runtime OS</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Grounded Institutional Proof & Engineering Benchmarks -->
+    <section class="metrics-band" aria-label="Indicadores do ecossistema">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-cell" data-reveal>
+            <span class="metric-cell__value">06</span>
+            <span class="metric-cell__label">Plataformas Proprietárias</span>
+            <span class="metric-cell__meta">Produtos SaaS em produção e motores verticais de P&amp;D</span>
+          </div>
+          <div class="metric-cell" data-reveal>
+            <span class="metric-cell__value">5.570</span>
+            <span class="metric-cell__label">Municípios Integrados</span>
+            <span class="metric-cell__meta">Base climática AdaptaBrasil MCTI no Nexus ESG 360</span>
+          </div>
+          <div class="metric-cell" data-reveal>
+            <span class="metric-cell__value">4–12 ms</span>
+            <span class="metric-cell__label">Classificação NF-e XML</span>
+            <span class="metric-cell__meta">Benchmarks internos de ingestão fiscal e GHG Protocol</span>
+          </div>
+          <div class="metric-cell" data-reveal>
+            <span class="metric-cell__value">597</span>
+            <span class="metric-cell__label">Alimentos TACO Rastreáveis</span>
+            <span class="metric-cell__meta">Referência NEPA/UNICAMP integrada ao IA Gastronomia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPRIETARY PORTFOLIO SHOWCASE -->
+    <section id="portfolio" class="section section--surface">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <div class="eyebrow">Portfólio Proprietário</div>
+            <h2 class="display-title section-heading">
+              Sistemas construídos para<br><em>sobreviver à escala real.</em>
+            </h2>
+            <p class="section-lead">
+              Cada plataforma nasce de problemas reais de operação, regulação e negócio. Explore os simuladores interativos abaixo ou inspecione o dossiê técnico completo de cada arquitetura.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filtrar portfólio por domínio">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Todos (6)</button>
+            <button type="button" class="filter-btn" data-filter="esg" role="tab" aria-selected="false">ESG &amp; Finanças</button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">IA &amp; Agentes</button>
+            <button type="button" class="filter-btn" data-filter="food" role="tab" aria-selected="false">FoodTech &amp; Agro</button>
+            <button type="button" class="filter-btn" data-filter="iot" role="tab" aria-selected="false">IoT &amp; Infra</button>
+          </div>
+        </div>
+
+        <!-- FLAGSHIP LIVE PLATFORMS (2) -->
+        <div class="flagships-stack">
+
+          <!-- FLAGSHIP 01: NEXUS ESG 360 -->
+          <article id="case-nexus-esg" class="flagship-card portfolio-item" data-categories="esg ai" data-reveal>
+            <div class="flagship-card__info">
+              <div>
+                <div class="flagship-card__meta">
+                  <span class="tag tag--live">● Em Produção</span>
+                  <span class="tag tag--gold">Flagship · IFD™</span>
+                  <span class="tag">Enterprise Decision Intelligence</span>
                 </div>
 
-                <!-- Desktop Links -->
-                <div class="hidden md:flex items-center space-x-10">
-                    <a href="#solucoes" class="text-sm font-medium text-slate-400 hover:text-brand-light hover:shadow-[0_0_10px_rgba(243,229,171,0.2)] transition-all uppercase tracking-widest">Soluções</a>
-                    <a href="#produtos" class="text-sm font-medium text-slate-400 hover:text-brand-light hover:shadow-[0_0_10px_rgba(243,229,171,0.2)] transition-all uppercase tracking-widest">Portfólio</a>
-                    <a href="#empresa" class="text-sm font-medium text-slate-400 hover:text-brand-light hover:shadow-[0_0_10px_rgba(243,229,171,0.2)] transition-all uppercase tracking-widest">A Empresa</a>
+                <div class="flagship-card__title-row">
+                  <div class="product-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                  </div>
+                  <h3 class="flagship-card__title">Nexus <span>ESG 360</span></h3>
                 </div>
+              </div>
 
-                <!-- CTA Button -->
-                <div class="hidden md:block">
-                    <a href="#contato" class="bg-transparent border border-brand-gold/50 text-brand-light px-6 py-3 rounded-none font-medium transition-all hover:shadow-glow-gold hover:bg-brand-gold/10 transform hover:-translate-y-0.5 text-sm tracking-widest uppercase">
-                        Falar com Consultor
-                    </a>
-                </div>
+              <p class="flagship-card__tagline">
+                Da realidade da empresa à decisão de capital. Infraestrutura Fiduciária Digital que une operação, risco climático, materialidade financeira e defesa institucional.
+              </p>
 
-                <!-- Mobile Button -->
-                <button class="md:hidden text-2xl text-brand-gold p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                    <i class="fas fa-bars"></i>
+              <p class="flagship-card__desc">
+                Conecta NF-e XML, faturas em PDF, planilhas GHG e fornecedores (via Nexus Lite) em seis frentes integradas — Financial, Risk, Climate, Value Chain, Capital e Assurance. Projetado para CFOs, conselhos e auditorias nos regimes IFRS S1/S2, COSO® ERM 2017, ABNT PR 2030, SBCE 2027 e CBAM, operando nos planos Corporate, Enterprise e Lite.
+              </p>
+
+              <ul class="spec-list">
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Arquitetura de Produto</span>
+                  <span class="spec-list__v">Corporate · Enterprise · Nexus Lite</span>
+                </li>
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Base Territorial</span>
+                  <span class="spec-list__v">5.570 municípios (AdaptaBrasil MCTI)</span>
+                </li>
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Entregáveis Mapeados</span>
+                  <span class="spec-list__v">22 relatórios, fichas e Audit Vault</span>
+                </li>
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Governança de IA</span>
+                  <span class="spec-list__v">Nexus Assistant · Trust by Design</span>
+                </li>
+              </ul>
+
+              <div class="tech-strip">
+                <span class="tech-chip">Next.js</span>
+                <span class="tech-chip">TypeScript</span>
+                <span class="tech-chip">Domain Engines</span>
+                <span class="tech-chip">PostgreSQL</span>
+                <span class="tech-chip">Prisma</span>
+                <span class="tech-chip">Contextual AI</span>
+              </div>
+
+              <div class="flagship-card__actions">
+                <a href="https://nexusesg360.app" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="btn-visit-nexus">
+                  Acessar Plataforma
+                  <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                </a>
+                <button type="button" class="btn btn--outline" data-dossier="nexus-esg">
+                  Dossiê Técnico
                 </button>
+              </div>
             </div>
-        </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-dark-surface border-t border-brand-gold/10">
-            <div class="px-4 pt-2 pb-3 space-y-1">
-                <a href="#solucoes" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-brand-gold hover:bg-brand-gold/5 uppercase tracking-widest">Soluções</a>
-                <a href="#produtos" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-brand-gold hover:bg-brand-gold/5 uppercase tracking-widest">Portfólio</a>
-                <a href="#empresa" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-brand-gold hover:bg-brand-gold/5 uppercase tracking-widest">A Empresa</a>
-                <a href="#contato" class="block px-3 py-2 text-base font-medium text-brand-gold hover:text-brand-light hover:bg-brand-gold/5 uppercase tracking-widest">Contato</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex flex-col justify-center items-center border-b border-brand-gold/10">
-
-        <!-- Video Background -->
-        <video
-            id="hero-video"
-            class="absolute inset-0 w-full h-full object-cover z-0 opacity-70"
-            src="assets/videos/falcon-rendered.mp4"
-            autoplay
-            loop
-            muted
-            playsinline>
-            Seu navegador não suporta a tag de vídeo.
-        </video>
-
-        <!-- Background Effects Overlay (optional to maintain some luxury tone & legibility) -->
-        <div class="absolute inset-0 z-0 bg-dark-bg/40"></div>
-        <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-dark-bg/60 to-dark-bg"></div>
-
-        <!-- Video Control Button -->
-        <button id="video-control-btn" class="absolute bottom-8 right-8 z-20 text-brand-gold/70 hover:text-brand-light bg-dark-bg/50 border border-brand-gold/20 hover:border-brand-gold hover:bg-brand-gold/10 p-3 rounded-full transition-all duration-300 backdrop-blur-sm shadow-glow-gold hover:shadow-[0_0_15px_rgba(212,175,55,0.4)]" aria-label="Pause Video">
-            <i class="fas fa-pause w-5 h-5 flex items-center justify-center"></i>
-        </button>
-
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center flex flex-col items-center">
-            <!-- Text Content: Elegant & Imposing -->
-            <div class="space-y-8 flex flex-col items-center">
-                <div class="inline-flex items-center gap-3 px-4 py-2 border-l-2 border-brand-gold bg-gradient-to-r from-brand-gold/10 to-transparent animate-[fadeIn_1s_ease-out]">
-                    <span class="text-sm font-medium text-brand-light tracking-[0.2em] uppercase">Excelência em Software</span>
+            <!-- Interactive Mini-App Stage for Nexus ESG 360 -->
+            <div class="flagship-card__stage" aria-label="Simulador interativo Nexus ESG 360">
+              <div class="stage-window">
+                <div class="stage-chrome">
+                  <div class="stage-chrome__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="stage-chrome__url">nexusesg360.app / enterprise-console</span>
+                  <span class="stage-chrome__badge">IFD™ Live Preview</span>
                 </div>
 
-                <h1 class="font-serif text-6xl md:text-8xl font-normal text-white tracking-tight leading-[1.1] animate-[slideUp_1s_ease-out_0.2s_both]">
-                    Voe <br/>
-                    <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-light via-brand-gold to-brand-dark">Mais Alto.</span>
-                </h1>
-
-                <p class="text-xl text-slate-300 font-light max-w-2xl leading-relaxed animate-[slideUp_1s_ease-out_0.4s_both]">
-                    Arquitetura de software no estado da arte. Transformamos a visão do seu negócio em plataformas digitais de alta performance, projetadas para forjar impérios.
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-6 pt-4 animate-[slideUp_1s_ease-out_0.6s_both]">
-                    <a href="#produtos" class="px-8 py-4 bg-gradient-to-r from-brand-gold to-brand-dark text-black font-semibold uppercase tracking-widest hover:shadow-glow-gold transition-all duration-300 text-center text-sm">
-                        Explorar Portfólio
-                    </a>
-                    <a href="#contato" class="px-8 py-4 bg-transparent text-brand-light font-semibold uppercase tracking-widest border border-brand-gold/30 hover:bg-brand-gold/10 hover:border-brand-gold transition-all duration-300 text-center text-sm backdrop-blur-md">
-                        Iniciar Projeto
-                    </a>
+                <div class="stage-tabs" role="tablist" aria-label="Módulos do Nexus ESG 360">
+                  <button type="button" class="stage-tab is-active" data-stage-group="nexus" data-stage-target="nexus-capital" role="tab" aria-selected="true">Capital &amp; WACC</button>
+                  <button type="button" class="stage-tab" data-stage-group="nexus" data-stage-target="nexus-ingest" role="tab" aria-selected="false">Ingestão &amp; Benchmarks</button>
+                  <button type="button" class="stage-tab" data-stage-group="nexus" data-stage-target="nexus-vault" role="tab" aria-selected="false">Audit Vault</button>
                 </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- Services Section -->
-    <section id="solucoes" class="py-32 relative bg-dark-bg border-b border-brand-gold/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-20">
-                <span class="inline-flex items-center gap-2 py-1 px-3 border-b border-brand-gold text-brand-light text-sm font-semibold tracking-[0.2em] uppercase mb-6">
-                    <span class="w-1.5 h-1.5 bg-brand-gold rounded-full"></span>
-                    Serviços Exclusivos
-                </span>
-                <h2 class="font-serif text-4xl lg:text-5xl font-normal text-white mb-6 tracking-tight">Engenharia de <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-brand-gold">Alta Performance</span></h2>
-                <p class="text-slate-400 text-lg max-w-2xl mx-auto font-light">
-                    Desenvolvemos soluções robustas e sob medida para empresas que não aceitam o padrão e buscam a excelência absoluta.
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Service 1 -->
-                <div class="group relative bg-dark-surface border border-white/5 hover:border-brand-gold/30 rounded-none p-10 transition-all duration-500 hover:-translate-y-2 hover:shadow-glow-gold">
-                    <div class="absolute inset-0 bg-gradient-to-br from-brand-gold/0 via-transparent to-brand-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="relative z-10">
-                        <div class="w-14 h-14 border border-brand-gold/30 flex items-center justify-center mb-8 group-hover:bg-brand-gold/10 transition-colors">
-                            <i class="fas fa-code text-2xl text-brand-gold"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-medium text-white mb-4">Arquitetura de Software</h3>
-                        <p class="text-slate-400 leading-relaxed mb-8 font-light">Sistemas escaláveis e resilientes desenhados para suportar o crescimento explosivo e garantir estabilidade da sua operação.</p>
-                        <a href="#contato" class="text-brand-light font-medium tracking-widest uppercase text-sm inline-flex items-center group-hover:text-brand-gold transition-colors">
-                            Saber mais <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform text-xs"></i>
-                        </a>
+                <div class="stage-body">
+                  <!-- Tab 1: Interactive WACC / Materiality Simulator -->
+                  <div class="stage-panel is-active" id="nexus-capital" data-stage-panel="nexus">
+                    <div class="sim-header">
+                      <div>
+                        <div class="sim-title">Sensibilidade de Capital &amp; Carbono</div>
+                        <div class="sim-subtitle">Compare custo de capital (WACC) no projeto</div>
+                      </div>
+                      <div class="segmented" role="group" aria-label="Selecionar cenário WACC">
+                        <button type="button" class="segmented__btn is-active" data-wacc="base">WACC 10,20%</button>
+                        <button type="button" class="segmented__btn" data-wacc="stress">WACC 10,45%</button>
+                      </div>
                     </div>
-                </div>
 
-                <!-- Service 2 -->
-                <div class="group relative bg-dark-surface border border-white/5 hover:border-brand-gold/30 rounded-none p-10 transition-all duration-500 hover:-translate-y-2 hover:shadow-glow-gold">
-                    <div class="absolute inset-0 bg-gradient-to-br from-brand-gold/0 via-transparent to-brand-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="relative z-10">
-                        <div class="w-14 h-14 border border-brand-gold/30 flex items-center justify-center mb-8 group-hover:bg-brand-gold/10 transition-colors">
-                            <i class="fas fa-brain text-2xl text-brand-gold"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-medium text-white mb-4">Inteligência Artificial</h3>
-                        <p class="text-slate-400 leading-relaxed mb-8 font-light">Modelos preditivos, integração de LLMs e automação inteligente para transformar dados em vantagens competitivas de alto valor.</p>
-                        <a href="#contato" class="text-brand-light font-medium tracking-widest uppercase text-sm inline-flex items-center group-hover:text-brand-gold transition-colors">
-                            Saber mais <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform text-xs"></i>
-                        </a>
+                    <div class="kpi-row">
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">VPL do Projeto</span>
+                        <span class="kpi-box__val kpi-box__val--gold" id="nexus-vpl-val">R$ 23.442,52</span>
+                        <span class="kpi-box__note" id="nexus-vpl-delta">Cenário-base · 5 anos</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Exposição Carbono</span>
+                        <span class="kpi-box__val" id="nexus-ebitda-val">117,72%</span>
+                        <span class="kpi-box__note">do EBITDA pós-abatimento</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Economia OPEX</span>
+                        <span class="kpi-box__val kpi-box__val--emerald" id="nexus-opex-val">R$ 15 mil/ano</span>
+                        <span class="kpi-box__note">CAPEX declarado: R$ 50 mil</span>
+                      </div>
                     </div>
-                </div>
 
-                <!-- Service 3 -->
-                <div class="group relative bg-dark-surface border border-white/5 hover:border-brand-gold/30 rounded-none p-10 transition-all duration-500 hover:-translate-y-2 hover:shadow-glow-gold">
-                    <div class="absolute inset-0 bg-gradient-to-br from-brand-gold/0 via-transparent to-brand-gold/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                    <div class="relative z-10">
-                        <div class="w-14 h-14 border border-brand-gold/30 flex items-center justify-center mb-8 group-hover:bg-brand-gold/10 transition-colors">
-                            <i class="fas fa-leaf text-2xl text-brand-gold"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-medium text-white mb-4">ESG Banking-Grade</h3>
-                        <p class="text-slate-400 leading-relaxed mb-8 font-light">Plataformas fiduciárias de precisão para gestão de riscos climáticos, sustentabilidade e auditoria digital ponta a ponta.</p>
-                        <a href="#contato" class="text-brand-light font-medium tracking-widest uppercase text-sm inline-flex items-center group-hover:text-brand-gold transition-colors">
-                            Saber mais <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform text-xs"></i>
-                        </a>
+                    <div>
+                      <div class="sim-header" style="margin-bottom:0.35rem;">
+                        <span class="sim-subtitle">Cobertura regulatória &amp; frameworks integrados</span>
+                        <span class="sim-subtitle" id="nexus-scenario-status" style="color:var(--gold-champagne);">Viabilidade Preservada</span>
+                      </div>
+                      <div class="bar-track">
+                        <div class="bar-fill" id="nexus-vpl-bar" style="width: 82%;"></div>
+                      </div>
                     </div>
+
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Frente Executiva</th>
+                          <th>Regime / Referência</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Clima &amp; Transição</td>
+                          <td class="mono">GHG · SBCE 2027 · CBAM</td>
+                          <td class="mono" style="color:#69cfa3;">Pronto</td>
+                        </tr>
+                        <tr>
+                          <td>Risco &amp; Governança</td>
+                          <td class="mono">COSO® ERM · IFRS S1/S2</td>
+                          <td class="mono" style="color:#69cfa3;">Auditável</td>
+                        </tr>
+                        <tr>
+                          <td>Território &amp; Cadeia</td>
+                          <td class="mono">AdaptaBrasil · Scope 3</td>
+                          <td class="mono" style="color:var(--gold-champagne);">5.570 mun.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Tab 2: Real Benchmarks & Document Ingestion -->
+                  <div class="stage-panel" id="nexus-ingest" data-stage-panel="nexus">
+                    <div class="sim-header">
+                      <div>
+                        <div class="sim-title">Automação de Coleta &amp; Benchmarks Internos</div>
+                        <div class="sim-subtitle">Leitura assistida sem redigitação de documentos</div>
+                      </div>
+                    </div>
+
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Fonte Documental</th>
+                          <th>Métrica Observada</th>
+                          <th>Escopo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>NF-e (XML Fiscal)</td>
+                          <td class="mono" style="color:var(--gold-champagne);">4 – 12 ms</td>
+                          <td class="mono">Fornecedores · Scope 3</td>
+                        </tr>
+                        <tr>
+                          <td>Planilha GHG Protocol</td>
+                          <td class="mono" style="color:var(--gold-champagne);">19,16 ms</td>
+                          <td class="mono">435 medições lidas</td>
+                        </tr>
+                        <tr>
+                          <td>Volume Consolidado</td>
+                          <td class="mono" style="color:#69cfa3;">18.545 reg.</td>
+                          <td class="mono">63 importações · 0 erros</td>
+                        </tr>
+                        <tr>
+                          <td>Faturas Água &amp; Energia</td>
+                          <td class="mono">Extração IA PDF</td>
+                          <td class="mono">Revisão humana guiada</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="kpi-row">
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Mediana Import.</span>
+                        <span class="kpi-box__val kpi-box__val--gold">5,65 s</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Fornecedores</span>
+                        <span class="kpi-box__val">Auto NF-e</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Trust by Design</span>
+                        <span class="kpi-box__val kpi-box__val--emerald">100%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 3: Audit Vault & Provenance -->
+                  <div class="stage-panel" id="nexus-vault" data-stage-panel="nexus">
+                    <div class="sim-header">
+                      <div>
+                        <div class="sim-title">Memória de Decisão &amp; Defesa Institucional</div>
+                        <div class="sim-subtitle">Da evidência operacional à aprovação do conselho</div>
+                      </div>
+                    </div>
+
+                    <div class="audit-chain">
+                      <div class="audit-step">
+                        <span class="audit-step__idx">01</span>
+                        <div>
+                          <div class="audit-step__title">Origem Documental Preservada</div>
+                          <div class="audit-step__sub">XML NF-e, faturas PDF e planilhas vinculadas</div>
+                        </div>
+                        <span class="audit-step__hash">VINCULADO</span>
+                      </div>
+                      <div class="audit-step">
+                        <span class="audit-step__idx">02</span>
+                        <div>
+                          <div class="audit-step__title">Premissas &amp; Metodologia Explícitas</div>
+                          <div class="audit-step__sub">Sem dado suficiente, sem falsa precisão</div>
+                        </div>
+                        <span class="audit-step__hash">VERIFICADO</span>
+                      </div>
+                      <div class="audit-step">
+                        <span class="audit-step__idx">03</span>
+                        <div>
+                          <div class="audit-step__title">Deliberação &amp; Audit Vault Offline</div>
+                          <div class="audit-step__sub">Sustainability Report V2 · Pacote de Auditoria</div>
+                        </div>
+                        <span class="audit-step__hash">ARQUIVADO</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="stage-footnote">
+                    <span>Prévia demonstrativa com dados sintéticos do Nexus ESG 360</span>
+                    <span>Trust by Design</span>
+                  </div>
                 </div>
+              </div>
             </div>
+          </article>
+
+          <!-- FLAGSHIP 02: IA GASTRONOMIA -->
+          <article id="case-ia-gastronomia" class="flagship-card flagship-card--reversed portfolio-item" data-categories="food ai" data-reveal>
+            <div class="flagship-card__info">
+              <div>
+                <div class="flagship-card__meta">
+                  <span class="tag tag--live">● Em Produção</span>
+                  <span class="tag tag--gold">FoodTech SaaS</span>
+                  <span class="tag">B2C &amp; B2B Culinário</span>
+                </div>
+
+                <div class="flagship-card__title-row">
+                  <div class="product-emblem" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
+                      <line x1="6" y1="17" x2="18" y2="17"/>
+                    </svg>
+                  </div>
+                  <h3 class="flagship-card__title">IA <span>Gastronomia</span></h3>
+                </div>
+              </div>
+
+              <p class="flagship-card__tagline">
+                Da criação à rotina da cozinha. Receitas com IA Generativa, Caderno Profissional versionado, 4 tipos de ficha técnica e composição nutricional pela base TACO.
+              </p>
+
+              <p class="flagship-card__desc">
+                Plataforma completa para chefs, nutricionistas e operações de alimentação transformarem ideias em preparações padronizadas, lucrativas e rastreáveis. Combina chat culinário com LLM, escalonamento automático de lotes, consolidação de compras multi-receita em CSV, exportação em Excel/PDF com foto do prato e histórico imutável de versões.
+              </p>
+
+              <ul class="spec-list">
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Referência Nutricional</span>
+                  <span class="spec-list__v">TACO 4ª ed. · 597 alimentos (UNICAMP)</span>
+                </li>
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Fichas Técnicas</span>
+                  <span class="spec-list__v">Gerencial, Produção, Operacional e Nutri</span>
+                </li>
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Caderno Profissional</span>
+                  <span class="spec-list__v">Lotes, perdas, compras CSV e versões</span>
+                </li>
+                <li class="spec-list__item">
+                  <span class="spec-list__k">Modelo SaaS Ativo</span>
+                  <span class="spec-list__v">Freemium + Premium (R$ 29,90/mês)</span>
+                </li>
+              </ul>
+
+              <div class="tech-strip">
+                <span class="tech-chip">Python</span>
+                <span class="tech-chip">FastAPI</span>
+                <span class="tech-chip">Google LLM</span>
+                <span class="tech-chip">Base TACO</span>
+                <span class="tech-chip">Docker</span>
+                <span class="tech-chip">Grafana · Prometheus</span>
+              </div>
+
+              <div class="flagship-card__actions">
+                <a href="https://www.iagastronomia.com.br" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="btn-visit-iagastro">
+                  Acessar Plataforma
+                  <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                  </svg>
+                </a>
+                <button type="button" class="btn btn--outline" data-dossier="ia-gastronomia">
+                  Dossiê Técnico
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Mini-App Stage for IA Gastronomia -->
+            <div class="flagship-card__stage" aria-label="Simulador interativo do Caderno Profissional IA Gastronomia">
+              <div class="stage-window">
+                <div class="stage-chrome">
+                  <div class="stage-chrome__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <span class="stage-chrome__url">iagastronomia.com.br / caderno-profissional</span>
+                  <span class="stage-chrome__badge">Simulador Live</span>
+                </div>
+
+                <div class="stage-tabs" role="tablist" aria-label="Modos do Caderno Profissional">
+                  <button type="button" class="stage-tab is-active" data-stage-group="gastro" data-stage-target="gastro-cost" role="tab" aria-selected="true">Custos &amp; Lote</button>
+                  <button type="button" class="stage-tab" data-stage-group="gastro" data-stage-target="gastro-taco" role="tab" aria-selected="false">TACO · 597</button>
+                  <button type="button" class="stage-tab" data-stage-group="gastro" data-stage-target="gastro-sheets" role="tab" aria-selected="false">4 Fichas</button>
+                </div>
+
+                <div class="stage-body">
+                  <!-- Tab 1: Interactive Batch Cost Calculator -->
+                  <div class="stage-panel is-active" id="gastro-cost" data-stage-panel="gastro">
+                    <div class="sim-header">
+                      <div>
+                        <div class="sim-title">Molho de Tomate da Casa · v3</div>
+                        <div class="sim-subtitle">Ajuste o lote e acompanhe o recálculo imediato</div>
+                      </div>
+                      <div class="segmented" role="group" aria-label="Escalonar porções">
+                        <button type="button" class="segmented__btn is-active" data-portions="10">10 porç.</button>
+                        <button type="button" class="segmented__btn" data-portions="20">20 porç.</button>
+                        <button type="button" class="segmented__btn" data-portions="50">50 porç.</button>
+                      </div>
+                    </div>
+
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Ingrediente</th>
+                          <th>Qtd. no Lote</th>
+                          <th>Preço Base</th>
+                          <th>Custo</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Tomate</td>
+                          <td class="mono" id="gastro-q-tomate">1,0 kg</td>
+                          <td class="mono">R$ 8,00/kg</td>
+                          <td class="mono" id="gastro-c-tomate">R$ 8,00</td>
+                        </tr>
+                        <tr>
+                          <td>Cebola</td>
+                          <td class="mono" id="gastro-q-cebola">200 g</td>
+                          <td class="mono">R$ 5,00/kg</td>
+                          <td class="mono" id="gastro-c-cebola">R$ 1,00</td>
+                        </tr>
+                        <tr>
+                          <td>Azeite Extra Virgem</td>
+                          <td class="mono" id="gastro-q-azeite">50 ml</td>
+                          <td class="mono">R$ 60,00/L</td>
+                          <td class="mono" id="gastro-c-azeite">R$ 3,00</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="kpi-row">
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Total do Lote</span>
+                        <span class="kpi-box__val kpi-box__val--gold" id="gastro-total">R$ 12,00</span>
+                        <span class="kpi-box__note" id="gastro-portions-note">10 porções</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Custo / Porção</span>
+                        <span class="kpi-box__val kpi-box__val--emerald">R$ 1,20</span>
+                        <span class="kpi-box__note">Rendimento conferido</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-box__label">Revisão Salva</span>
+                        <span class="kpi-box__val">v3 / v1</span>
+                        <span class="kpi-box__note">Histórico restaurável</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 2: TACO Nutritional References -->
+                  <div class="stage-panel" id="gastro-taco" data-stage-panel="gastro">
+                    <div class="sim-header">
+                      <div>
+                        <div class="sim-title">Referências TACO (NEPA/UNICAMP · 4ª ed.)</div>
+                        <div class="sim-subtitle">Composição rastreável por código e estado de preparo</div>
+                      </div>
+                    </div>
+
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th>Alimento TACO</th>
+                          <th>Código</th>
+                          <th>Estado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Tomate, com semente</td>
+                          <td class="mono" style="color:var(--gold-champagne);">TACO-0157</td>
+                          <td class="mono">Cru</td>
+                        </tr>
+                        <tr>
+                          <td>Cebola</td>
+                          <td class="mono" style="color:var(--gold-champagne);">TACO-0107</td>
+                          <td class="mono">Crua</td>
+                        </tr>
+                        <tr>
+                          <td>Azeite de oliva extra virgem</td>
+                          <td class="mono" style="color:var(--gold-champagne);">TACO-0260</td>
+                          <td class="mono">Pronto</td>
+                        </tr>
+                      </tbody>
+                    </table>
+
+                    <div class="audit-step">
+                      <span class="audit-step__idx">!</span>
+                      <div>
+                        <div class="audit-step__title">Transparência Nutricional</div>
+                        <div class="audit-step__sub">Dados ausentes permanecem sinalizados — nunca convertidos em zero.</div>
+                      </div>
+                      <span class="audit-step__hash">TACO 4ª ED</span>
+                    </div>
+                  </div>
+
+                  <!-- Tab 3: 4 Technical Sheets -->
+                  <div class="stage-panel" id="gastro-sheets" data-stage-panel="gastro">
+                    <div class="sim-header">
+                      <div>
+                        <div class="sim-title">Uma preparação, 4 fichas profissionais</div>
+                        <div class="sim-subtitle">Exportação em PDF, impressão e Excel com foto</div>
+                      </div>
+                    </div>
+
+                    <div class="audit-chain">
+                      <div class="audit-step">
+                        <span class="audit-step__idx">01</span>
+                        <div>
+                          <div class="audit-step__title">Ficha Gerencial</div>
+                          <div class="audit-step__sub">Custo por porção, preço pelo custo-alvo e margem</div>
+                        </div>
+                        <span class="audit-step__hash">.XLSX / PDF</span>
+                      </div>
+                      <div class="audit-step">
+                        <span class="audit-step__idx">02</span>
+                        <div>
+                          <div class="audit-step__title">Ficha de Produção &amp; Operacional</div>
+                          <div class="audit-step__sub">Escala de lote, mise en place, equipamentos e conservação</div>
+                        </div>
+                        <span class="audit-step__hash">COZINHA</span>
+                      </div>
+                      <div class="audit-step">
+                        <span class="audit-step__idx">03</span>
+                        <div>
+                          <div class="audit-step__title">Ficha Nutricional</div>
+                          <div class="audit-step__sub">Energia, macros, fibras e sódio por porção e 100g (TACO)</div>
+                        </div>
+                        <span class="audit-step__hash">UNICAMP</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="stage-footnote">
+                    <span>Exemplo interativo do Caderno Profissional · IA Gastronomia</span>
+                    <span>Excel + PDF + CSV</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
+
+        <!-- DEEP-TECH & SPECIALIZED SYSTEMS GRID (4) -->
+        <div class="systems-subheading" data-reveal>
+          <div>
+            <h3>Motores Verticais &amp; Arquiteturas Especializadas</h3>
+          </div>
+          <span>Geoespacial · Due Diligence · IoT · Autonomous OS</span>
+        </div>
+
+        <div class="systems-grid">
+
+          <!-- SYSTEM 03: GASTRODATA BRASIL -->
+          <article id="case-gastrodata" class="system-card portfolio-item" data-categories="food esg ai" data-reveal>
+            <div class="system-card__visual">
+              <div class="sim-header">
+                <span class="sim-subtitle" style="color:var(--gold-champagne);">MOTOR EUDR · POSTGIS</span>
+                <span class="sim-subtitle" id="geo-status-readout" style="color:#69cfa3;">Sobreposição TI: 0,0%</span>
+              </div>
+              <div class="geo-map">
+                <svg class="geo-map__svg" viewBox="0 0 260 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa geoespacial EUDR">
+                  <!-- Topographic contour curves -->
+                  <path d="M5 35 Q 80 10, 150 40 T 255 25" stroke="rgba(200,162,75,0.22)" stroke-width="1"/>
+                  <path d="M5 78 Q 90 55, 165 82 T 255 68" stroke="rgba(200,162,75,0.16)" stroke-width="1"/>
+                  <path d="M5 118 Q 105 95, 175 118 T 255 108" stroke="rgba(200,162,75,0.12)" stroke-width="1"/>
+                  <!-- CAR Farm Polygon -->
+                  <polygon id="geo-poly-car" points="48,38 118,28 135,78 78,96 36,72" fill="rgba(200,162,75,0.16)" stroke="#E6D2A2" stroke-width="1.4"/>
+                  <!-- Conservation Unit Polygon -->
+                  <polygon id="geo-poly-uc" points="145,42 224,34 238,88 168,102 140,74" fill="rgba(61,166,122,0.14)" stroke="#3DA67A" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <!-- Alert Buffer -->
+                  <polygon id="geo-poly-ti" points="168,94 232,96 226,128 156,122" fill="rgba(207,85,85,0.14)" stroke="#CF5555" stroke-width="1.1"/>
+                  <circle cx="88" cy="64" r="3" fill="#E6D2A2"/>
+                  <text x="64" y="61" fill="#F5F2EB" font-family="JetBrains Mono, monospace" font-size="8">CAR-BA-491</text>
+                </svg>
+                <div class="geo-map__panel">
+                  <button type="button" class="geo-layer-btn is-active" data-geo-layer="car">
+                    <span>Polígono CAR</span><span>Ativo</span>
+                  </button>
+                  <button type="button" class="geo-layer-btn is-active" data-geo-layer="uc">
+                    <span>Unid. Conserv.</span><span>0%</span>
+                  </button>
+                  <button type="button" class="geo-layer-btn is-active" data-geo-layer="ti">
+                    <span>Terras Indíg.</span><span>0%</span>
+                  </button>
+                </div>
+              </div>
+              <div class="sim-subtitle">Exportação GeoJSON pronta para TRACES (União Europeia)</div>
+            </div>
+
+            <div class="system-card__body">
+              <div class="flagship-card__meta">
+                <span class="tag tag--gold">Inteligência Geoespacial</span>
+                <span class="tag">B2B / B2G</span>
+              </div>
+              <div class="system-card__head">
+                <h3 class="system-card__title">GastroData <span>Brasil</span></h3>
+              </div>
+              <p class="system-card__desc">
+                Infraestrutura agroalimentar e compliance ambiental (EUDR) para bancos, indústrias e governos. Cruza geometrias reais de fazendas em PostGIS com Unidades de Conservação e Terras Indígenas, usando agentes Gemini para redigir dossiês técnicos e declarações TRACES UE.
+              </p>
+              <div class="tech-strip">
+                <span class="tech-chip">Python · FastAPI</span>
+                <span class="tech-chip">PostgreSQL + PostGIS</span>
+                <span class="tech-chip">Google Gemini</span>
+                <span class="tech-chip">TRACES UE</span>
+              </div>
+              <div class="system-card__footer">
+                <span class="sim-subtitle">Geometrias Reais &amp; EUDR</span>
+                <button type="button" class="btn btn--ghost" data-dossier="gastrodata">
+                  Ver Dossiê Técnico
+                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SYSTEM 04: SENTINEL ESG -->
+          <article id="case-sentinel-esg" class="system-card portfolio-item" data-categories="esg" data-reveal>
+            <div class="system-card__visual">
+              <div class="sim-header">
+                <span class="sim-subtitle" style="color:var(--gold-champagne);">DUE DILIGENCE AUTÔNOMA</span>
+                <span class="sim-subtitle" style="color:#69cfa3;">SHA-256 VERIFICADO</span>
+              </div>
+              <div class="sentinel-grid">
+                <div class="sentinel-score">
+                  <span class="kpi-box__label">Score ESG Corporativo</span>
+                  <span class="kpi-box__val kpi-box__val--gold" style="font-size:1.85rem;">94<span style="font-size:0.85rem;color:var(--ink-muted);">/100</span></span>
+                  <div class="bar-track"><div class="bar-fill bar-fill--emerald" style="width:94%;"></div></div>
+                  <span class="sim-subtitle" style="margin-top:0.35rem;">Auditoria diária · Celery</span>
+                </div>
+                <div class="sentinel-feeds">
+                  <div class="feed-row"><span>Receita Federal</span><span class="feed-row__ok">ATIVA</span></div>
+                  <div class="feed-row"><span>IBAMA Embargos</span><span class="feed-row__ok">LIMPO</span></div>
+                  <div class="feed-row"><span>MTE Lista Suja</span><span class="feed-row__ok">0 OCORR.</span></div>
+                  <div class="feed-row"><span>Selo PDF</span><span class="feed-row__warn">a7f9..e21c</span></div>
+                </div>
+              </div>
+              <div class="sim-subtitle">Monitoramento assíncrono com alertas críticos de variação de risco</div>
+            </div>
+
+            <div class="system-card__body">
+              <div class="flagship-card__meta">
+                <span class="tag tag--gold">Due Diligence</span>
+                <span class="tag">B2B SaaS</span>
+              </div>
+              <div class="system-card__head">
+                <h3 class="system-card__title">Sentinel <span>ESG</span></h3>
+              </div>
+              <p class="system-card__desc">
+                Sistema autônomo de due diligence e monitoramento contínuo de riscos socioambientais. Realiza coleta resiliente em bases públicas complexas (Receita, IBAMA, MTE), aplica penalidades dinâmicas de score e gera relatórios corporativos em PDF com selo criptográfico SHA-256.
+              </p>
+              <div class="tech-strip">
+                <span class="tech-chip">Python · FastAPI</span>
+                <span class="tech-chip">Celery · Redis</span>
+                <span class="tech-chip">SQLAlchemy</span>
+                <span class="tech-chip">WeasyPrint · Caddy</span>
+              </div>
+              <div class="system-card__footer">
+                <span class="sim-subtitle">Compliance &amp; Auditoria PDF</span>
+                <button type="button" class="btn btn--ghost" data-dossier="sentinel-esg">
+                  Ver Dossiê Técnico
+                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SYSTEM 05: NEXUS IOT HUB -->
+          <article id="case-nexus-iot" class="system-card portfolio-item" data-categories="iot" data-reveal>
+            <div class="system-card__visual">
+              <div class="sim-header">
+                <span class="sim-subtitle" style="color:var(--gold-champagne);">BROKER MQTT · AEDES</span>
+                <span class="sim-subtitle" id="iot-rate" style="color:#69cfa3;">1.204 msg/s</span>
+              </div>
+              <div class="telemetry-panel">
+                <div class="telemetry-kpis">
+                  <div class="telemetry-mini">
+                    <span class="kpi-box__label">Temp_A1</span>
+                    <div class="kpi-box__val" id="iot-temp">24.5°C</div>
+                  </div>
+                  <div class="telemetry-mini">
+                    <span class="kpi-box__label">Energia_M1</span>
+                    <div class="kpi-box__val kpi-box__val--gold" id="iot-energy">1.402 kW</div>
+                  </div>
+                  <div class="telemetry-mini">
+                    <span class="kpi-box__label">ESP32 Nodes</span>
+                    <div class="kpi-box__val kpi-box__val--emerald">18 Online</div>
+                  </div>
+                </div>
+                <div class="telemetry-log" id="iot-console">
+                  <div style="color:var(--gold-champagne);">&gt; [MQTT] topic: sensors/+/telemetry</div>
+                  <div>&gt; [Aedes] Client ESP32_AF39 authenticated (TLS)</div>
+                  <div>&gt; [TimescaleDB] Batch write: 500 points in 9ms</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="system-card__body">
+              <div class="flagship-card__meta">
+                <span class="tag tag--gold">Internet das Coisas</span>
+                <span class="tag">Middleware &amp; Edge</span>
+              </div>
+              <div class="system-card__head">
+                <h3 class="system-card__title">Nexus <span>IoT Hub</span></h3>
+              </div>
+              <p class="system-card__desc">
+                Plataforma middleware API-first para ingestão, processamento e telemetria de sensores físicos em tempo real. Integra broker MQTT Aedes, banco de séries temporais TimescaleDB, regras de alerta por Webhooks e firmware C++ plug &amp; play para ESP32 com portal WiFiManager.
+              </p>
+              <div class="tech-strip">
+                <span class="tech-chip">Node.js · Express</span>
+                <span class="tech-chip">MQTT (Aedes)</span>
+                <span class="tech-chip">TimescaleDB</span>
+                <span class="tech-chip">C++ · ESP32</span>
+              </div>
+              <div class="system-card__footer">
+                <span class="sim-subtitle">Edge-to-Cloud Real-Time</span>
+                <button type="button" class="btn btn--ghost" data-dossier="nexus-iot">
+                  Ver Dossiê Técnico
+                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SYSTEM 06: J.A.R.V.I.S. -->
+          <article id="case-jarvis" class="system-card portfolio-item" data-categories="ai iot" data-reveal>
+            <div class="system-card__visual">
+              <div class="sim-header">
+                <span class="sim-subtitle" style="color:var(--gold-champagne);">AUTONOMOUS RUNTIME OS</span>
+                <span class="sim-subtitle" style="color:#69cfa3;">SELF-HEALING ACTIVE</span>
+              </div>
+              <div class="jarvis-trace">
+                <div class="trace-line"><span>[EVENT]</span> DirModified(/data/inbox) → Dispatch DataExtractorAgent</div>
+                <div class="trace-line trace-line--err"><span>[FAULT]</span> SyntaxError on file_03.pdf — semantic validation failed</div>
+                <div class="trace-line trace-line--heal"><span>[HEAL]</span> Cognitive Router rerouting to OCR + Vision fallback</div>
+                <div class="trace-line trace-line--ok"><span>[DONE]</span> Recovered 100% structured payload · SQLite WAL committed</div>
+              </div>
+              <div class="sim-subtitle">Orquestração Event-Driven · Gemini + Vosk STT + WebSockets</div>
+            </div>
+
+            <div class="system-card__body">
+              <div class="flagship-card__meta">
+                <span class="tag tag--gold">Inteligência Artificial</span>
+                <span class="tag">Autonomous OS</span>
+              </div>
+              <div class="system-card__head">
+                <h3 class="system-card__title">J.A.R.V.I.S. <span>Runtime</span></h3>
+              </div>
+              <p class="system-card__desc">
+                Ambiente de execução contínua de IA orientado a eventos — muito além de um chatbot. Opera em background com orquestração multi-agente (Browser, Sistema, Pesquisa), visão computacional, voz em tempo real (Vosk STT) e arquitetura Self-Healing que detecta e contorna falhas autonomamente.
+              </p>
+              <div class="tech-strip">
+                <span class="tech-chip">Python · Asyncio</span>
+                <span class="tech-chip">Gemini · Vosk STT</span>
+                <span class="tech-chip">Cognitive Routers</span>
+                <span class="tech-chip">SQLite WAL · WS</span>
+              </div>
+              <div class="system-card__footer">
+                <span class="sim-subtitle">Multi-Agent &amp; Self-Healing</span>
+                <button type="button" class="btn btn--ghost" data-dossier="jarvis">
+                  Ver Dossiê Técnico
+                  <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
     </section>
 
-    <!-- Data / Social Proof Section -->
-    <section class="py-24 bg-dark-bg border-b border-brand-gold/10 relative overflow-hidden">
-        <div class="absolute inset-0 z-0 opacity-20">
-            <div class="absolute top-0 right-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-gold to-transparent"></div>
-            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-gold to-transparent"></div>
+    <!-- CORE ENGINEERING CAPABILITIES -->
+    <section id="capacidades" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="eyebrow">Capacidades de Engenharia</div>
+          <h2 class="display-title section-heading">
+            Disciplina técnica aplicada a<br><em>problemas de alto valor.</em>
+          </h2>
+          <p class="section-lead">
+            A mesma engenharia que sustenta nossas plataformas proprietárias está disponível para projetos corporativos sob medida, modernização arquitetural e consultoria técnica de alto nível.
+          </p>
         </div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 divide-x divide-brand-gold/10">
-                <!-- Stat 1 -->
-                <div class="text-center px-4">
-                    <div class="font-serif text-5xl md:text-6xl text-brand-light mb-2">+50</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-brand-gold/70">Projetos Entregues</div>
-                </div>
-                <!-- Stat 2 -->
-                <div class="text-center px-4">
-                    <div class="font-serif text-5xl md:text-6xl text-brand-light mb-2">99.9%</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-brand-gold/70">Uptime Garantido</div>
-                </div>
-                <!-- Stat 3 -->
-                <div class="text-center px-4">
-                    <div class="font-serif text-5xl md:text-6xl text-brand-light mb-2">+10</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-brand-gold/70">Anos de Expertise</div>
-                </div>
-                <!-- Stat 4 -->
-                <div class="text-center px-4">
-                    <div class="font-serif text-5xl md:text-6xl text-brand-light mb-2">ROI</div>
-                    <div class="text-xs tracking-[0.2em] uppercase text-brand-gold/70">Alto Impacto</div>
-                </div>
-            </div>
+
+        <div class="capabilities-grid">
+          <div class="capability-card" data-reveal>
+            <span class="capability-card__num">01 / ARQUITETURA</span>
+            <h3 class="capability-card__title">Plataformas SaaS &amp; Sistemas Críticos</h3>
+            <p class="capability-card__desc">
+              Design de sistemas multi-tenant, motores de domínio (Domain Engines), APIs resilientes e observabilidade ponta a ponta prontos para auditoria e escala contínua.
+            </p>
+            <div class="capability-card__tags">Next.js · FastAPI · PostgreSQL · Multi-Tenant · Observabilidade</div>
+          </div>
+
+          <div class="capability-card" data-reveal>
+            <span class="capability-card__num">02 / IA APLICADA</span>
+            <h3 class="capability-card__title">IA Contextual &amp; Agentes Autônomos</h3>
+            <p class="capability-card__desc">
+              Integração rigorosa de LLMs para extração documental, classificação fiscal, fluxos multimodais e orquestração multi-agente com rastreabilidade — sem alucinações operacionais.
+            </p>
+            <div class="capability-card__tags">Gemini · Extração PDF/XML · Self-Healing · Trust by Design</div>
+          </div>
+
+          <div class="capability-card" data-reveal>
+            <span class="capability-card__num">03 / FIDUCIÁRIO</span>
+            <h3 class="capability-card__title">ESG, Risco &amp; Materialidade Financeira</h3>
+            <p class="capability-card__desc">
+              Engenharia de software regulatório conectando dados operacionais a finanças, capital e governança: GHG Protocol, IFRS S1/S2, COSO® ERM, SBCE, CBAM e EUDR.
+            </p>
+            <div class="capability-card__tags">IFD™ · Audit Vault · SHA-256 · IFRS S2 · ABNT PR 2030</div>
+          </div>
+
+          <div class="capability-card" data-reveal>
+            <span class="capability-card__num">04 / DADOS &amp; EDGE</span>
+            <h3 class="capability-card__title">Geoespacial, Séries Temporais &amp; IoT</h3>
+            <p class="capability-card__desc">
+              Processamento espacial de alta performance em PostGIS, ingestão em alta vazão via MQTT e TimescaleDB, e integração direta com hardware embarcado ESP32.
+            </p>
+            <div class="capability-card__tags">PostGIS · TimescaleDB · MQTT · Celery/Redis · ESP32 C++</div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Working Process Section -->
-    <section class="py-32 bg-dark-bg relative border-b border-brand-gold/5 overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] bg-brand-gold/5 rounded-full blur-[200px] pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-24">
-                <span class="inline-flex items-center gap-2 py-1 px-3 border-b border-brand-gold text-brand-light text-sm font-semibold tracking-[0.2em] uppercase mb-6">
-                    <span class="w-1.5 h-1.5 bg-brand-gold rounded-full"></span>
-                    Metodologia Exclusiva
-                </span>
-                <h2 class="font-serif text-4xl lg:text-5xl font-normal text-white mb-6 tracking-tight">O Caminho da <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-brand-gold">Excelência</span></h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
-                <!-- Connector Line -->
-                <div class="hidden md:block absolute top-12 left-10 right-10 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/30 to-transparent z-0"></div>
-
-                <!-- Step 1 -->
-                <div class="relative z-10 flex flex-col items-center text-center group">
-                    <div class="w-24 h-24 bg-dark-surface border border-brand-gold/20 flex items-center justify-center mb-8 rotate-45 group-hover:rotate-90 transition-transform duration-700 shadow-glow-gold">
-                        <span class="font-serif text-3xl text-brand-gold -rotate-45 group-hover:-rotate-90 transition-transform duration-700">01</span>
-                    </div>
-                    <h4 class="font-serif text-xl text-white mb-4">Descoberta</h4>
-                    <p class="text-slate-400 font-light text-sm leading-relaxed">Imersão profunda no seu negócio para mapear desafios e oportunidades exclusivas.</p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="relative z-10 flex flex-col items-center text-center group">
-                    <div class="w-24 h-24 bg-dark-surface border border-brand-gold/20 flex items-center justify-center mb-8 rotate-45 group-hover:rotate-90 transition-transform duration-700">
-                        <span class="font-serif text-3xl text-brand-gold -rotate-45 group-hover:-rotate-90 transition-transform duration-700">02</span>
-                    </div>
-                    <h4 class="font-serif text-xl text-white mb-4">Arquitetura</h4>
-                    <p class="text-slate-400 font-light text-sm leading-relaxed">Desenho de engenharia e modelagem preditiva de sistemas de alto impacto.</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="relative z-10 flex flex-col items-center text-center group">
-                    <div class="w-24 h-24 bg-dark-surface border border-brand-gold/20 flex items-center justify-center mb-8 rotate-45 group-hover:rotate-90 transition-transform duration-700">
-                        <span class="font-serif text-3xl text-brand-gold -rotate-45 group-hover:-rotate-90 transition-transform duration-700">03</span>
-                    </div>
-                    <h4 class="font-serif text-xl text-white mb-4">Execução</h4>
-                    <p class="text-slate-400 font-light text-sm leading-relaxed">Desenvolvimento com código state-of-the-art e rigoroso controle de qualidade.</p>
-                </div>
-
-                <!-- Step 4 -->
-                <div class="relative z-10 flex flex-col items-center text-center group">
-                    <div class="w-24 h-24 bg-dark-surface border border-brand-gold/20 flex items-center justify-center mb-8 rotate-45 group-hover:rotate-90 transition-transform duration-700">
-                        <span class="font-serif text-3xl text-brand-gold -rotate-45 group-hover:-rotate-90 transition-transform duration-700">04</span>
-                    </div>
-                    <h4 class="font-serif text-xl text-white mb-4">Lançamento</h4>
-                    <p class="text-slate-400 font-light text-sm leading-relaxed">Implantação contínua e escalabilidade garantida para seu novo império digital.</p>
-                </div>
-            </div>
+    <!-- INTERACTIVE METHODOLOGY -->
+    <section id="metodologia" class="section section--surface">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="eyebrow">Metodologia de Execução</div>
+          <h2 class="display-title section-heading">
+            Do diagnóstico à operação<br><em>sem atalhos estruturais.</em>
+          </h2>
         </div>
+
+        <div class="method-layout" data-reveal>
+          <div class="method-steps" role="tablist" aria-label="Etapas da metodologia Falcão Nexus">
+            <button type="button" class="method-step is-active" data-method="0" role="tab" aria-selected="true">
+              <span class="method-step__num">01</span>
+              <div>
+                <div class="method-step__title">Imersão &amp; Diagnóstico</div>
+                <div class="method-step__sub">Mapeamento de realidade, riscos e restrições</div>
+              </div>
+              <svg class="method-step__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="method-step" data-method="1" role="tab" aria-selected="false">
+              <span class="method-step__num">02</span>
+              <div>
+                <div class="method-step__title">Arquitetura &amp; Modelagem</div>
+                <div class="method-step__sub">Motores de domínio, contratos de dados e segurança</div>
+              </div>
+              <svg class="method-step__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="method-step" data-method="2" role="tab" aria-selected="false">
+              <span class="method-step__num">03</span>
+              <div>
+                <div class="method-step__title">Engenharia &amp; Validação</div>
+                <div class="method-step__sub">Execução iterativa com benchmarks e rastreabilidade</div>
+              </div>
+              <svg class="method-step__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <button type="button" class="method-step" data-method="3" role="tab" aria-selected="false">
+              <span class="method-step__num">04</span>
+              <div>
+                <div class="method-step__title">Operação &amp; Escala</div>
+                <div class="method-step__sub">Deploy controlado, telemetria e evolução contínua</div>
+              </div>
+              <svg class="method-step__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="method-detail" id="method-detail" aria-live="polite">
+            <span class="method-detail__phase" id="method-phase">Etapa 01 · Fundação</span>
+            <h3 class="method-detail__heading" id="method-heading">Realidade operacional antes da primeira linha de código.</h3>
+            <p class="method-detail__copy" id="method-copy">
+              Investigamos os dados que a empresa já produz — notas fiscais, planilhas, ERPs, sensores ou fluxos regulatórios — para identificar gargalos concretos, dependências críticas e o retorno mensurável de cada frente antes de comprometer engenharia.
+            </p>
+            <ul class="deliverables-list" id="method-deliverables">
+              <li>Diagnóstico técnico e mapa de fluxos de dados</li>
+              <li>Matriz de riscos, compliance e integrações</li>
+              <li>Definição de escopo executivo e marcos de entrega</li>
+              <li>Critérios claros de aceite e governança</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Tech Stack Section -->
-    <section class="py-24 bg-[#050505] relative overflow-hidden border-b border-brand-gold/5">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <span class="inline-block text-xs font-semibold tracking-[0.3em] uppercase text-slate-500 mb-12">
-                Stack Tecnológico State-of-the-Art
+    <!-- FOUNDER THESIS & INSTITUTIONAL IDENTITY -->
+    <section id="empresa" class="section">
+      <div class="container">
+        <div class="thesis-grid" data-reveal>
+          <div>
+            <div class="eyebrow">Tese de Engenharia</div>
+            <blockquote class="thesis-quote">
+              “Construímos infraestrutura para decisões que precisam sobreviver à revisão — unindo origem, evidência, contexto e execução sem transformar inferência em certeza.”
+            </blockquote>
+            <div class="thesis-author">
+              <span class="thesis-author__name">Lucas Falcão</span>
+              <span class="thesis-author__role">Founder &amp; Principal Architect · Falcão Nexus Tecnologia Inova Simples (I.S.)</span>
+            </div>
+          </div>
+
+          <div class="principles-card">
+            <div class="principle-row">
+              <span class="principle-row__num">01</span>
+              <div>
+                <h4 class="principle-row__title">Realidade antes da interpretação</h4>
+                <p class="principle-row__desc">Nossas arquiteturas partem do dado verificável. Ausência de evidência é tratada como estado de informação — jamais mascarada.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <span class="principle-row__num">02</span>
+              <div>
+                <h4 class="principle-row__title">IA com governança e responsabilidade</h4>
+                <p class="principle-row__desc">Automação e LLMs aceleram leitura, síntese e operação, preservando rastreabilidade documental e decisão humana nos momentos críticos.</p>
+              </div>
+            </div>
+            <div class="principle-row">
+              <span class="principle-row__num">03</span>
+              <div>
+                <h4 class="principle-row__title">Engenharia orientada a longevidade</h4>
+                <p class="principle-row__desc">Do motor em PostGIS ao SaaS multi-tenant, projetamos código limpo, auditável e preparado para acompanhar anos de evolução do negócio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-ribbon" data-reveal>
+          <span class="stack-ribbon__label">Core Stack de Produção</span>
+          <div class="stack-ribbon__items">
+            <span>PYTHON</span>
+            <span>FASTAPI</span>
+            <span>NEXT.JS</span>
+            <span>TYPESCRIPT</span>
+            <span>NODE.JS</span>
+            <span>POSTGRESQL</span>
+            <span>POSTGIS</span>
+            <span>TIMESCALEDB</span>
+            <span>DOCKER</span>
+            <span>GOOGLE GEMINI</span>
+            <span>MQTT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRATEGIC CONTACT & GUIDED SCOPE BUILDER -->
+    <section id="contato" class="section section--surface">
+      <div class="container">
+        <div class="contact-grid">
+          <div data-reveal>
+            <div class="eyebrow">Atendimento Executivo</div>
+            <h2 class="display-title section-heading">
+              Vamos arquitetar seu<br><em>próximo salto digital.</em>
+            </h2>
+            <p class="section-lead">
+              Seja para licenciar o Nexus ESG 360, integrar inteligência artificial à sua operação ou construir uma plataforma proprietária do zero, fale diretamente com nossa liderança de engenharia.
+            </p>
+
+            <div class="contact-pillars">
+              <div class="contact-pillar">
+                <div class="contact-pillar__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Rigor Fiduciário &amp; Segurança</h4>
+                  <p>Segregação multi-tenant, integridade criptográfica e conformidade regulatória desde a arquitetura base.</p>
+                </div>
+              </div>
+
+              <div class="contact-pillar">
+                <div class="contact-pillar__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Contato Direto com quem Projeta</h4>
+                  <p>Sem intermediários comerciais genéricos: sua demanda chega estruturada diretamente à arquitetura técnica.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-card" data-reveal>
+            <form id="contactForm" class="form-stack">
+              <div class="form-field">
+                <label for="name" class="form-label">Nome &amp; Organização</label>
+                <input type="text" id="name" name="name" class="form-input" required placeholder="Ex: Marina Costa — Diretora de Operações, Grupo Atlas">
+              </div>
+
+              <div class="form-field">
+                <span class="form-label">Frente de Interesse (selecione uma ou mais)</span>
+                <div class="scope-chips" id="scope-chips" role="group" aria-label="Frentes de interesse">
+                  <button type="button" class="scope-chip is-selected" data-scope="Nexus ESG 360 (Demo / Diagnóstico)">Nexus ESG 360</button>
+                  <button type="button" class="scope-chip" data-scope="Plataforma SaaS Sob Medida">SaaS Sob Medida</button>
+                  <button type="button" class="scope-chip" data-scope="Inteligência Artificial &amp; Agentes">IA &amp; Agentes</button>
+                  <button type="button" class="scope-chip" data-scope="Dados Geoespaciais / IoT">Dados &amp; IoT</button>
+                  <button type="button" class="scope-chip" data-scope="Consultoria de Arquitetura">Consultoria Técnica</button>
+                  <button type="button" class="scope-chip" data-scope="Parceria IA Gastronomia">IA Gastronomia</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="message" class="form-label">Contexto do Desafio</label>
+                <textarea id="message" name="message" class="form-textarea" placeholder="Descreva brevemente o objetivo, prazo ou sistema que deseja estruturar..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--whatsapp" id="submit-whatsapp-btn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  Enviar Briefing via WhatsApp
+                </button>
+                <div class="form-secondary-row">
+                  <span>Atendimento direto: (71) 99104-6882</span>
+                  <button type="button" class="copy-brief-btn" id="copy-brief-btn">Copiar briefing estruturado</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#topo" class="brand">
+            <img src="assets/images/falcon-icon.svg" alt="Emblema Falcão Nexus" class="brand__mark" width="32" height="32">
+            <span class="brand__text">
+              <span class="brand__name">FALCÃO NEXUS</span>
+              <span class="brand__sub">Tecnologia</span>
             </span>
-            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-700">
-                <!-- Stack Items (using elegant typography or icons) -->
-                <div class="font-sans text-xl md:text-2xl font-bold tracking-widest text-slate-300 hover:text-brand-light transition-colors">PYTHON</div>
-                <div class="font-sans text-xl md:text-2xl font-bold tracking-widest text-slate-300 hover:text-brand-light transition-colors">AWS</div>
-                <div class="font-sans text-xl md:text-2xl font-bold tracking-widest text-slate-300 hover:text-brand-light transition-colors">REACT</div>
-                <div class="font-sans text-xl md:text-2xl font-bold tracking-widest text-slate-300 hover:text-brand-light transition-colors">NODE.JS</div>
-                <div class="font-sans text-xl md:text-2xl font-bold tracking-widest text-slate-300 hover:text-brand-light transition-colors">DOCKER</div>
-                <div class="font-sans text-xl md:text-2xl font-bold tracking-widest text-slate-300 hover:text-brand-light transition-colors">POSTGRES</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROPRIETARY PORTFOLIO SECTION -->
-    <section id="produtos" class="py-32 bg-dark-surface relative overflow-hidden border-b border-brand-gold/5">
-        <!-- Abstract Background -->
-        <div class="absolute inset-0 z-0">
-            <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-gold/5 rounded-full blur-[150px] pointer-events-none"></div>
-            <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-dark/5 rounded-full blur-[120px] pointer-events-none"></div>
+          </a>
+          <p class="footer__desc">
+            Falcão Nexus Tecnologia Inova Simples (I.S.) — Engenharia de software corporativo, inteligência empresarial e plataformas proprietárias. Sede em Salvador, Bahia.
+          </p>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Section Header -->
-            <div class="mb-24 md:w-2/3">
-                <span class="inline-flex items-center gap-2 py-1 px-3 border-b border-brand-gold text-brand-light text-sm font-semibold tracking-[0.2em] uppercase mb-6">
-                    <span class="w-1.5 h-1.5 bg-brand-gold rounded-full"></span>
-                    Case Studies
-                </span>
-                <h2 class="font-serif text-5xl lg:text-7xl font-normal text-white mb-8 tracking-tight leading-tight">
-                    Arquitetura que <br><span class="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-brand-gold">Redefine Mercados</span>
-                </h2>
-                <p class="text-xl text-slate-400 leading-relaxed max-w-2xl font-light">
-                    Não apenas construímos software. Forjamos plataformas escaláveis que se tornam o padrão ouro em seus respectivos setores de atuação.
-                </p>
-            </div>
-
-            <!-- Products Stack -->
-            <div class="space-y-32">
-
-                <!-- Product 1: IA Gastronomia (Left Aligned) -->
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-gold/20 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
-                    <div class="relative flex flex-col lg:flex-row gap-16 items-stretch border-l border-brand-gold/30 pl-8 md:pl-16 py-8">
-
-                        <!-- Info -->
-                        <div class="flex-1 space-y-8 z-10 flex flex-col justify-center">
-                            <div class="flex gap-3">
-                                <span class="px-3 py-1 border border-brand-gold/30 text-brand-light text-xs tracking-widest uppercase">FOODTECH</span>
-                                <span class="px-3 py-1 border border-white/10 text-slate-400 text-xs tracking-widest uppercase">B2B / B2C</span>
-                            </div>
-                            <h3 class="font-serif text-5xl font-medium text-white tracking-tight flex items-center">
-                                <span class="text-4xl mr-4 opacity-80 grayscale group-hover:grayscale-0 transition-all">🥑</span> IA Gastronomia
-                            </h3>
-                            <p class="text-xl text-slate-400 leading-relaxed font-light">
-                                A revolução na criação culinária. Crie receitas, fichas técnicas profissionais e otimize custos com o poder da Inteligência Artificial Generativa.
-                            </p>
-
-                            <div class="space-y-4 border-l border-brand-gold/30 pl-6 my-6">
-                                <h4 class="text-white font-medium text-sm tracking-widest uppercase">Meu Papel (Destaque do Desenvolvedor)</h4>
-                                <p class="text-slate-300 font-light text-sm leading-relaxed">
-                                    Atuei como o arquiteto principal, desenvolvendo desde a infraestrutura backend em Python/FastAPI e a integração com o LLM do Google, até a interface fluida em Tailwind CSS. Implementei as lógicas de negócio cruciais, como o sistema de inteligência de dados, além de garantir a estabilidade da plataforma com Docker e monitoramento via Grafana/Prometheus.
-                                </p>
-                            </div>
-
-                            <ul class="space-y-4">
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Backend: Python, FastAPI</li>
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Integração IA: Google LLM</li>
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Infraestrutura: Docker, Grafana, Prometheus</li>
-                            </ul>
-                            <div class="pt-4">
-                                <a href="https://www.iagastronomia.com.br" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-brand-light text-black font-semibold uppercase tracking-widest text-sm hover:bg-white transition-colors">
-                                    Visualizar Case <i class="fas fa-arrow-right"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- UI Representation (CSS/HTML only) -->
-                        <div class="flex-1 w-full relative min-h-[450px] lg:h-auto bg-dark-bg border border-white/5 shadow-2xl overflow-hidden group-hover:border-brand-gold/30 transition-all duration-500">
-                            <!-- Browser Chrome -->
-                            <div class="h-10 border-b border-white/5 flex items-center px-4 gap-2 bg-dark-surface">
-                                <div class="w-2.5 h-2.5 rounded-full bg-white/20"></div>
-                                <div class="w-2.5 h-2.5 rounded-full bg-white/20"></div>
-                                <div class="w-2.5 h-2.5 rounded-full bg-white/20"></div>
-                                <div class="ml-4 px-3 py-1 bg-black/50 text-[10px] text-slate-500 font-mono tracking-widest uppercase">iagastronomia.com.br</div>
-                            </div>
-                            <!-- Mock Content -->
-                            <div class="p-8 h-full flex flex-col gap-6 bg-dark-bg grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-                                <div class="flex justify-between items-center">
-                                    <div class="text-xl font-serif text-white flex items-center gap-2">🥑 IA Gastronomia</div>
-                                    <div class="flex gap-2">
-                                        <div class="w-16 h-8 border border-white/10 rounded-none"></div>
-                                        <div class="w-8 h-8 bg-brand-light/10 rounded-none"></div>
-                                    </div>
-                                </div>
-                                <div class="flex-1 grid grid-cols-2 gap-6">
-                                    <div class="bg-dark-surface border border-white/5 p-6 flex flex-col justify-between">
-                                        <div class="w-10 h-10 bg-brand-light/10 border border-brand-gold/20"></div>
-                                        <div class="space-y-3 mt-6">
-                                            <div class="h-2 w-24 bg-white/10"></div>
-                                            <div class="h-6 w-16 bg-brand-light/20"></div>
-                                        </div>
-                                    </div>
-                                    <div class="space-y-4">
-                                        <div class="h-16 bg-dark-surface border border-white/5"></div>
-                                        <div class="h-16 bg-dark-surface border border-white/5"></div>
-                                        <div class="h-16 bg-dark-surface border border-white/5"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 2: Nexus ESG (Right Aligned) -->
-                <div class="relative group">
-                    <div class="absolute -inset-1 bg-gradient-to-l from-brand-gold/20 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
-                    <div class="relative flex flex-col lg:flex-row-reverse gap-16 items-stretch border-r border-brand-gold/30 pr-8 md:pr-16 py-8">
-
-                        <!-- Info -->
-                        <div class="flex-1 space-y-8 z-10 flex flex-col justify-center items-end text-right">
-                            <div class="flex gap-3 justify-end">
-                                <span class="px-3 py-1 border border-brand-gold/30 text-brand-light text-xs tracking-widest uppercase">ENTERPRISE GRC</span>
-                                <span class="px-3 py-1 border border-white/10 text-slate-400 text-xs tracking-widest uppercase">SaaS</span>
-                            </div>
-                            <div class="flex items-center gap-4 justify-end flex-row-reverse">
-                                <div class="w-14 h-14 bg-dark-surface border border-brand-gold/30 flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-gold">
-                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="font-serif text-5xl font-medium text-white tracking-tight flex items-baseline gap-2">
-                                    Nexus<span class="text-brand-gold font-light">ESG</span><span class="text-3xl font-light text-slate-400">360</span>
-                                </h3>
-                            </div>
-                            <p class="text-xl text-slate-400 leading-relaxed font-light">
-                                Plataforma Enterprise de Inteligência Financeira e ESG. Atua como uma "camada de inteligência operacional" que traduz dados climáticos e de sustentabilidade em métricas fiduciárias e financeiras rigorosas, projetadas para CFOs, conselhos administrativos e grandes auditorias (Big Four).
-                            </p>
-
-                            <div class="space-y-4 border-r border-brand-gold/30 pr-6 my-6 text-right w-full">
-                                <h4 class="text-white font-medium text-sm tracking-widest uppercase">Principais Destaques</h4>
-                                <ul class="text-slate-300 font-light text-sm leading-relaxed space-y-2 flex flex-col items-end">
-                                    <li><strong class="text-brand-light">Motores de Inteligência:</strong> Transforma métricas de carbono/energia em impacto no EBITDA e ROI.</li>
-                                    <li><strong class="text-brand-light">Relatórios "Board-Grade":</strong> Geração institucional assíncrona (IFRS S2, COSO ERM) via processamento escalável de PDFs.</li>
-                                    <li><strong class="text-brand-light">Ledger Fiduciário:</strong> Rastreabilidade em 5 camadas com âncoras criptográficas.</li>
-                                    <li><strong class="text-brand-light">Infra Multi-Tenant:</strong> "Clean Rooms" para due diligence em fusões e aquisições (M&A).</li>
-                                </ul>
-                            </div>
-
-                            <ul class="space-y-4 flex flex-col items-end">
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>Frontend: Next.js, React</li>
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>Backend: Node.js, TS, Domain Engines</li>
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>Infra: Vercel, PostgreSQL, Prisma</li>
-                            </ul>
-                            <div class="pt-4">
-                                <a href="https://nexusesg360.app" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-brand-light text-black font-semibold uppercase tracking-widest text-sm hover:bg-white transition-colors">
-                                    Visualizar Case <i class="fas fa-arrow-right"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- UI Representation (CSS/HTML only) -->
-                        <div class="flex-1 w-full relative min-h-[450px] lg:h-auto bg-dark-bg border border-white/5 shadow-2xl overflow-hidden group-hover:border-brand-gold/30 transition-all duration-500">
-                            <!-- Sidebar Mock -->
-                            <div class="absolute left-0 top-0 bottom-0 w-16 bg-dark-surface border-r border-white/5 flex flex-col items-center py-8 gap-8">
-                                <div class="w-8 h-8 border border-brand-gold/50 bg-brand-gold/10"></div>
-                                <div class="w-5 h-5 bg-white/10"></div>
-                                <div class="w-5 h-5 bg-white/10"></div>
-                                <div class="w-5 h-5 bg-white/10"></div>
-                            </div>
-                            <!-- Main Content Mock -->
-                            <div class="ml-16 p-8 h-full bg-dark-bg flex flex-col gap-6 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-                                <div class="h-6 w-48 bg-white/10"></div>
-                                <div class="grid grid-cols-3 gap-6">
-                                    <div class="h-24 bg-dark-surface border border-white/5 p-5">
-                                        <div class="h-2 w-16 bg-brand-gold/50 mb-4"></div>
-                                        <div class="h-4 w-24 bg-white/20"></div>
-                                    </div>
-                                    <div class="h-24 bg-dark-surface border border-white/5 p-5">
-                                        <div class="h-2 w-16 bg-white/30 mb-4"></div>
-                                        <div class="h-4 w-24 bg-white/20"></div>
-                                    </div>
-                                    <div class="h-24 bg-dark-surface border border-white/5 p-5">
-                                        <div class="h-2 w-16 bg-white/30 mb-4"></div>
-                                        <div class="h-4 w-24 bg-white/20"></div>
-                                    </div>
-                                </div>
-                                <div class="flex-1 bg-dark-surface border border-white/5 mt-4 p-6 flex items-end gap-3">
-                                    <!-- Mock Chart bars -->
-                                    <div class="w-full h-[40%] bg-brand-gold/20"></div>
-                                    <div class="w-full h-[70%] bg-brand-gold/40"></div>
-                                    <div class="w-full h-[50%] bg-brand-gold/30"></div>
-                                    <div class="w-full h-[90%] bg-brand-gold/60"></div>
-                                    <div class="w-full h-[60%] bg-brand-gold/40"></div>
-                                    <div class="w-full h-[80%] bg-brand-gold/50"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Product 3: Sentinel ESG (Left Aligned) -->
-                <div class="relative group mt-16">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-gold/20 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
-                    <div class="relative flex flex-col lg:flex-row gap-16 items-stretch border-l border-brand-gold/30 pl-8 md:pl-16 py-8">
-
-                        <!-- Info -->
-                        <div class="flex-1 space-y-8 z-10 flex flex-col justify-center">
-                            <div class="flex gap-3">
-                                <span class="px-3 py-1 border border-brand-gold/30 text-brand-light text-xs tracking-widest uppercase">DUE DILIGENCE</span>
-                                <span class="px-3 py-1 border border-white/10 text-slate-400 text-xs tracking-widest uppercase">B2B SaaS</span>
-                            </div>
-                            <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 bg-dark-surface border border-brand-gold/30 flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-gold">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="font-serif text-5xl font-medium text-white tracking-tight flex items-baseline gap-2">
-                                    Sentinel<span class="text-brand-gold font-light">ESG</span>
-                                </h3>
-                            </div>
-                            <p class="text-xl text-slate-400 leading-relaxed font-light">
-                                Sistema para due diligence e monitoramento contínuo e autônomo de riscos corporativos focados em ESG (Ambiental, Social e Governança).
-                            </p>
-
-                            <div class="space-y-4 border-l border-brand-gold/30 pl-6 my-6">
-                                <h4 class="text-white font-medium text-sm tracking-widest uppercase">Principais Destaques</h4>
-                                <ul class="text-slate-300 font-light text-sm leading-relaxed space-y-2">
-                                    <li><strong class="text-brand-light">Coleta Autônoma:</strong> Web scraping resiliente e consultas em fontes complexas (Receita, IBAMA, MTE).</li>
-                                    <li><strong class="text-brand-light">Score ESG:</strong> Penalidades dinâmicas baseadas na gravidade de riscos (trabalho escravo, embargos).</li>
-                                    <li><strong class="text-brand-light">Relatórios Irrefutáveis:</strong> Auditoria em PDF com design corporativo e selo criptográfico (SHA-256).</li>
-                                    <li><strong class="text-brand-light">Monitoramento e Alertas:</strong> Auditorias diárias em background com alertas críticos de score.</li>
-                                </ul>
-                            </div>
-
-                            <ul class="space-y-4">
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Backend: Python, FastAPI, SQLAlchemy</li>
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Processamento: Celery, Redis</li>
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Infra: Docker, Caddy, WeasyPrint</li>
-                            </ul>
-                        </div>
-
-                        <!-- UI Representation (CSS/HTML only) -->
-                        <div class="flex-1 w-full relative min-h-[450px] lg:h-auto bg-dark-bg border border-white/5 shadow-2xl overflow-hidden group-hover:border-brand-gold/30 transition-all duration-500">
-                            <!-- Dashboard Header -->
-                            <div class="h-14 border-b border-white/5 flex items-center justify-between px-6 bg-dark-surface">
-                                <div class="flex gap-2 items-center">
-                                    <div class="w-4 h-4 bg-brand-gold/80 rounded-sm"></div>
-                                    <div class="w-24 h-2 bg-white/20"></div>
-                                </div>
-                                <div class="flex gap-3">
-                                    <div class="w-6 h-6 rounded-full bg-white/10"></div>
-                                    <div class="w-6 h-6 rounded-full bg-white/10"></div>
-                                </div>
-                            </div>
-                            <!-- Mock Content -->
-                            <div class="p-8 h-full bg-dark-bg flex flex-col gap-6 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-                                <div class="flex justify-between items-end">
-                                    <div class="space-y-2">
-                                        <div class="h-4 w-32 bg-white/30"></div>
-                                        <div class="h-8 w-48 bg-white/60"></div>
-                                    </div>
-                                    <div class="h-10 w-32 bg-brand-gold/20 border border-brand-gold/50 flex items-center justify-center">
-                                        <div class="w-16 h-2 bg-brand-gold"></div>
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-4 gap-4">
-                                    <div class="h-20 bg-dark-surface border border-white/5 p-4 flex flex-col justify-between">
-                                        <div class="h-2 w-10 bg-brand-light/50"></div>
-                                        <div class="h-6 w-16 bg-white/60"></div>
-                                    </div>
-                                    <div class="h-20 bg-dark-surface border border-white/5 p-4 flex flex-col justify-between">
-                                        <div class="h-2 w-10 bg-brand-gold/50"></div>
-                                        <div class="h-6 w-16 bg-white/60"></div>
-                                    </div>
-                                    <div class="h-20 bg-dark-surface border border-red-500/20 p-4 flex flex-col justify-between">
-                                        <div class="h-2 w-10 bg-red-500/50"></div>
-                                        <div class="h-6 w-16 bg-red-500/80"></div>
-                                    </div>
-                                    <div class="h-20 bg-dark-surface border border-white/5 p-4 flex flex-col justify-between">
-                                        <div class="h-2 w-10 bg-white/30"></div>
-                                        <div class="h-6 w-16 bg-white/60"></div>
-                                    </div>
-                                </div>
-
-                                <div class="flex-1 bg-dark-surface border border-white/5 mt-2 p-6 flex flex-col gap-4">
-                                    <div class="h-4 w-40 bg-white/20 mb-2"></div>
-                                    <div class="flex items-center gap-4">
-                                        <div class="w-12 h-12 bg-red-500/20 border border-red-500/50 rounded-full flex-shrink-0"></div>
-                                        <div class="space-y-2 flex-1">
-                                            <div class="h-3 w-3/4 bg-white/40"></div>
-                                            <div class="h-2 w-1/2 bg-white/20"></div>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-4">
-                                        <div class="w-12 h-12 bg-brand-gold/20 border border-brand-gold/50 rounded-full flex-shrink-0"></div>
-                                        <div class="space-y-2 flex-1">
-                                            <div class="h-3 w-2/3 bg-white/40"></div>
-                                            <div class="h-2 w-1/3 bg-white/20"></div>
-                                        </div>
-                                    </div>
-                                     <div class="flex items-center gap-4">
-                                        <div class="w-12 h-12 bg-white/10 border border-white/20 rounded-full flex-shrink-0"></div>
-                                        <div class="space-y-2 flex-1">
-                                            <div class="h-3 w-4/5 bg-white/40"></div>
-                                            <div class="h-2 w-2/5 bg-white/20"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 4: GastroData Brasil (Right Aligned) -->
-                <div class="relative group mt-16">
-                    <div class="absolute -inset-1 bg-gradient-to-l from-brand-gold/20 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
-                    <div class="relative flex flex-col lg:flex-row-reverse gap-16 items-stretch border-r border-brand-gold/30 pr-8 md:pr-16 py-8">
-
-                        <!-- Info -->
-                        <div class="flex-1 space-y-8 z-10 flex flex-col justify-center items-end text-right">
-                            <div class="flex gap-3 justify-end">
-                                <span class="px-3 py-1 border border-brand-gold/30 text-brand-light text-xs tracking-widest uppercase">INTELIGÊNCIA GEOESPACIAL</span>
-                                <span class="px-3 py-1 border border-white/10 text-slate-400 text-xs tracking-widest uppercase">B2B/B2G</span>
-                            </div>
-                            <div class="flex items-center gap-4 justify-end flex-row-reverse">
-                                <div class="w-14 h-14 bg-dark-surface border border-brand-gold/30 flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-gold">
-                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                        <circle cx="12" cy="10" r="3"></circle>
-                                    </svg>
-                                </div>
-                                <h3 class="font-serif text-5xl font-medium text-white tracking-tight flex items-baseline gap-2">
-                                    GastroData<span class="text-brand-gold font-light">Brasil</span>
-                                </h3>
-                            </div>
-                            <p class="text-xl text-slate-400 leading-relaxed font-light">
-                                Infraestrutura de Inteligência Agroalimentar e Compliance Ambiental (EUDR). Sistema de comando para bancos, indústrias e governos auditarem fornecedores e mitigarem riscos climáticos.
-                            </p>
-
-                            <div class="space-y-4 border-r border-brand-gold/30 pr-6 my-6 text-right w-full">
-                                <h4 class="text-white font-medium text-sm tracking-widest uppercase">Principais Impactos</h4>
-                                <ul class="text-slate-300 font-light text-sm leading-relaxed space-y-2 flex flex-col items-end">
-                                    <li><strong class="text-brand-light">Motor EUDR:</strong> Cruza coordenadas de fazendas com Unidades de Conservação e Terras Indígenas.</li>
-                                    <li><strong class="text-brand-light">Processamento Geoespacial:</strong> Análises espaciais complexas e de alta performance de "Geometrias Reais".</li>
-                                    <li><strong class="text-brand-light">Agente de IA:</strong> Integração GenAI para buscar dados faltantes e redigir relatórios técnicos.</li>
-                                    <li><strong class="text-brand-light">Exportação Internacional:</strong> Declarações compatíveis com o sistema TRACES da UE.</li>
-                                </ul>
-                            </div>
-
-                            <ul class="space-y-4 flex flex-col items-end">
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>Backend: Python, FastAPI</li>
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>Banco de Dados Espacial: PostgreSQL + PostGIS</li>
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>IA: Google GenAI (Gemini)</li>
-                            </ul>
-                        </div>
-
-                        <!-- UI Representation (CSS/HTML only) -->
-                        <div class="flex-1 w-full relative min-h-[450px] lg:h-auto bg-dark-bg border border-white/5 shadow-2xl overflow-hidden group-hover:border-brand-gold/30 transition-all duration-500">
-                            <!-- Map UI Mock -->
-                            <div class="absolute inset-0 bg-[#0a0a0a] grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-                                <!-- Abstract Map Lines -->
-                                <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M0 50 Q 150 150 300 50 T 600 50" fill="none" stroke="#D4AF37" stroke-width="1"/>
-                                    <path d="M0 150 Q 150 250 300 150 T 600 150" fill="none" stroke="#D4AF37" stroke-width="0.5"/>
-                                    <path d="M0 250 Q 150 350 300 250 T 600 250" fill="none" stroke="#D4AF37" stroke-width="1"/>
-                                    <path d="M0 350 Q 150 450 300 350 T 600 350" fill="none" stroke="#D4AF37" stroke-width="0.5"/>
-
-                                    <!-- Polygons -->
-                                    <polygon points="200,100 250,150 220,200 150,180 160,120" fill="rgba(212, 175, 55, 0.1)" stroke="#D4AF37" stroke-width="1"/>
-                                    <polygon points="350,200 450,180 480,250 400,280" fill="rgba(220, 38, 38, 0.1)" stroke="#ef4444" stroke-width="1"/>
-                                </svg>
-
-                                <!-- Floating Panel -->
-                                <div class="absolute top-6 right-6 w-64 bg-dark-surface/90 backdrop-blur border border-white/10 p-4">
-                                    <div class="flex justify-between items-center mb-4">
-                                        <div class="text-xs font-semibold text-white tracking-widest uppercase">Análise Geoespacial</div>
-                                        <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
-                                    </div>
-                                    <div class="space-y-3">
-                                        <div>
-                                            <div class="flex justify-between text-[10px] text-slate-400 mb-1">
-                                                <span>Risco de Desmatamento</span>
-                                                <span class="text-red-400">Alto</span>
-                                            </div>
-                                            <div class="h-1 w-full bg-white/10"><div class="h-full bg-red-500 w-3/4"></div></div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-[10px] text-slate-400 mb-1">
-                                                <span>Sobreposição Indígena</span>
-                                                <span class="text-brand-gold">0%</span>
-                                            </div>
-                                            <div class="h-1 w-full bg-white/10"><div class="h-full bg-brand-gold w-0"></div></div>
-                                        </div>
-                                    </div>
-                                    <div class="mt-4 pt-4 border-t border-white/10">
-                                        <div class="h-8 bg-brand-light/10 border border-brand-gold/30 flex items-center justify-center text-[10px] text-brand-light uppercase tracking-widest">
-                                            Gerar Relatório EUDR
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 5: Nexus IoT Hub (Left Aligned) -->
-                <div class="relative group mt-16">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-brand-gold/20 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
-                    <div class="relative flex flex-col lg:flex-row gap-16 items-stretch border-l border-brand-gold/30 pl-8 md:pl-16 py-8">
-
-                        <!-- Info -->
-                        <div class="flex-1 space-y-8 z-10 flex flex-col justify-center">
-                            <div class="flex gap-3">
-                                <span class="px-3 py-1 border border-brand-gold/30 text-brand-light text-xs tracking-widest uppercase">INTERNET DAS COISAS</span>
-                                <span class="px-3 py-1 border border-white/10 text-slate-400 text-xs tracking-widest uppercase">MIDDLEWARE</span>
-                            </div>
-                            <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 bg-dark-surface border border-brand-gold/30 flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-gold">
-                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="font-serif text-5xl font-medium text-white tracking-tight flex items-baseline gap-2">
-                                    Nexus<span class="text-brand-gold font-light">IoT</span> Hub
-                                </h3>
-                            </div>
-                            <p class="text-xl text-slate-400 leading-relaxed font-light">
-                                Plataforma middleware escalável e API-first para ingestão, processamento e visualização de dados de dispositivos IoT em tempo real. A ponte inteligente entre sensores físicos e a tomada de decisão.
-                            </p>
-
-                            <div class="space-y-4 border-l border-brand-gold/30 pl-6 my-6">
-                                <h4 class="text-white font-medium text-sm tracking-widest uppercase">Principais Funcionalidades</h4>
-                                <ul class="text-slate-300 font-light text-sm leading-relaxed space-y-2">
-                                    <li><strong class="text-brand-light">Ingestão Real-Time:</strong> Broker MQTT processando milhares de eventos (Clima, Energia, Resíduos).</li>
-                                    <li><strong class="text-brand-light">Motor de Alertas:</strong> Regras de telemetria dinâmicas com disparos via Webhooks (Discord).</li>
-                                    <li><strong class="text-brand-light">Dashboard Multi-Tenant:</strong> Gestão de dispositivos isolados por usuário.</li>
-                                    <li><strong class="text-brand-light">Firmware Plug & Play:</strong> Código C++ para ESP32 com portal WiFiManager seguro.</li>
-                                </ul>
-                            </div>
-
-                            <ul class="space-y-4">
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Backend: Node.js, Express, Aedes (MQTT)</li>
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Banco: PostgreSQL + TimescaleDB</li>
-                                <li class="flex items-center text-slate-300 font-light"><span class="w-1.5 h-1.5 bg-brand-gold mr-4"></span>Hardware: C++ (ESP32)</li>
-                            </ul>
-                        </div>
-
-                        <!-- UI Representation (CSS/HTML only) -->
-                        <div class="flex-1 w-full relative min-h-[450px] lg:h-auto bg-dark-bg border border-white/5 shadow-2xl overflow-hidden group-hover:border-brand-gold/30 transition-all duration-500">
-                            <!-- Telemetry Dashboard Mock -->
-                            <div class="p-8 h-full bg-dark-bg flex flex-col gap-6 grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700">
-
-                                <div class="flex justify-between items-center border-b border-white/5 pb-4">
-                                    <div class="text-sm font-serif text-white">Telemetria Real-Time</div>
-                                    <div class="flex gap-2">
-                                        <span class="px-2 py-1 bg-brand-gold/20 text-brand-gold text-[10px] uppercase">MQTT Conectado</span>
-                                        <span class="px-2 py-1 bg-white/5 text-slate-400 text-[10px]">1,204 Msg/s</span>
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-2 gap-4">
-                                    <!-- Sensor Card 1 -->
-                                    <div class="bg-dark-surface border border-white/5 p-4 relative overflow-hidden">
-                                        <div class="absolute right-0 top-0 w-16 h-16 bg-brand-light/5 blur-xl rounded-full"></div>
-                                        <div class="text-xs text-slate-500 mb-2">Sensor de Temperatura_A1</div>
-                                        <div class="text-3xl font-light text-white">24.5<span class="text-lg text-slate-500">°C</span></div>
-                                        <!-- Mini Chart -->
-                                        <div class="mt-4 flex items-end gap-1 h-8">
-                                            <div class="w-full bg-brand-gold/20 h-[30%]"></div>
-                                            <div class="w-full bg-brand-gold/30 h-[40%]"></div>
-                                            <div class="w-full bg-brand-gold/20 h-[35%]"></div>
-                                            <div class="w-full bg-brand-gold/50 h-[60%]"></div>
-                                            <div class="w-full bg-brand-gold/80 h-[80%]"></div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Sensor Card 2 -->
-                                    <div class="bg-dark-surface border border-white/5 p-4 relative overflow-hidden">
-                                        <div class="text-xs text-slate-500 mb-2">Consumo Energético_M1</div>
-                                        <div class="text-3xl font-light text-white">1,402<span class="text-lg text-slate-500">kW/h</span></div>
-                                        <!-- Mini Chart -->
-                                        <div class="mt-4 flex items-end gap-1 h-8">
-                                            <div class="w-full bg-white/10 h-[60%]"></div>
-                                            <div class="w-full bg-white/10 h-[70%]"></div>
-                                            <div class="w-full bg-white/20 h-[65%]"></div>
-                                            <div class="w-full bg-white/30 h-[80%]"></div>
-                                            <div class="w-full bg-brand-light/80 h-[100%]"></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Terminal Output -->
-                                <div class="flex-1 bg-black border border-white/10 p-4 font-mono text-[10px] text-slate-500 overflow-hidden flex flex-col justify-end">
-                                    <div class="text-brand-gold">>_ [MQTT] Subscribed to topic: sensors/+/telemetry</div>
-                                    <div>>_ [Aedes] Client ESP32_AF39 connected</div>
-                                    <div>>_ [DB] Inserted 500 rows to TimescaleDB</div>
-                                    <div class="text-brand-light animate-pulse">>_ Awaiting payload...</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 6: J.A.R.V.I.S. (Right Aligned) -->
-                <div class="relative group mt-16">
-                    <div class="absolute -inset-1 bg-gradient-to-l from-brand-gold/20 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
-                    <div class="relative flex flex-col lg:flex-row-reverse gap-16 items-stretch border-r border-brand-gold/30 pr-8 md:pr-16 py-8">
-
-                        <!-- Info -->
-                        <div class="flex-1 space-y-8 z-10 flex flex-col justify-center items-end text-right">
-                            <div class="flex gap-3 justify-end">
-                                <span class="px-3 py-1 border border-brand-gold/30 text-brand-light text-xs tracking-widest uppercase">INTELIGÊNCIA ARTIFICIAL</span>
-                                <span class="px-3 py-1 border border-white/10 text-slate-400 text-xs tracking-widest uppercase">AUTONOMOUS OS</span>
-                            </div>
-                            <div class="flex items-center gap-4 justify-end flex-row-reverse">
-                                <div class="w-14 h-14 bg-dark-surface border border-brand-gold/30 flex items-center justify-center">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-gold">
-                                        <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"></path>
-                                    </svg>
-                                </div>
-                                <h3 class="font-serif text-5xl font-medium text-white tracking-tight flex items-baseline gap-2">
-                                    🧠 J.A.R.V.I.S.
-                                </h3>
-                            </div>
-                            <p class="text-xl text-slate-400 leading-relaxed font-light">
-                                Um ambiente de execução contínua de IA (Autonomous Runtime). Muito mais que um chatbot: é um sistema operacional autônomo, resiliente e focado em Auto-recuperação (Self-Healing).
-                            </p>
-
-                            <div class="space-y-4 border-r border-brand-gold/30 pr-6 my-6 text-right w-full">
-                                <h4 class="text-white font-medium text-sm tracking-widest uppercase">O que ele faz</h4>
-                                <ul class="text-slate-300 font-light text-sm leading-relaxed space-y-2 flex flex-col items-end">
-                                    <li><strong class="text-brand-light">Execução Autônoma:</strong> Opera em background via eventos assíncronos, sem comando explícito.</li>
-                                    <li><strong class="text-brand-light">Self-Healing:</strong> Avalia falhas semânticas/execução e cria novas rotas dinamicamente.</li>
-                                    <li><strong class="text-brand-light">Orquestração Multi-Agente:</strong> Modelo Event-Driven colaborativo (Browser, Sistema, Pesquisa).</li>
-                                    <li><strong class="text-brand-light">Interação Multimodal:</strong> Visão computacional e Speech-to-Text em tempo real.</li>
-                                </ul>
-                            </div>
-
-                            <ul class="space-y-4 flex flex-col items-end">
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>Core: Python, FastAPI, Asyncio</li>
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>IA: LLMs (Gemini), Vosk (STT), Cognitive Routers</li>
-                                <li class="flex items-center text-slate-300 font-light flex-row-reverse"><span class="w-1.5 h-1.5 bg-brand-gold ml-4"></span>Armazenamento/Comunicação: SQLite (WAL), WebSockets</li>
-                            </ul>
-                        </div>
-
-                        <!-- UI Representation (CSS/HTML only) -->
-                        <div class="flex-1 w-full relative min-h-[450px] lg:h-auto bg-dark-bg border border-white/5 shadow-2xl overflow-hidden group-hover:border-brand-gold/30 transition-all duration-500">
-                            <!-- Terminal / Node UI Mock -->
-                            <div class="absolute inset-0 bg-[#050505] grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 flex flex-col">
-
-                                <!-- Core Visualization -->
-                                <div class="h-1/2 border-b border-white/5 relative flex items-center justify-center">
-                                    <!-- Neural Nodes -->
-                                    <div class="absolute w-full h-full">
-                                        <svg class="w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
-                                            <line x1="50%" y1="50%" x2="20%" y2="20%" stroke="#D4AF37" stroke-width="1" />
-                                            <line x1="50%" y1="50%" x2="80%" y2="30%" stroke="#D4AF37" stroke-width="1" />
-                                            <line x1="50%" y1="50%" x2="30%" y2="80%" stroke="#D4AF37" stroke-width="1" />
-                                            <line x1="50%" y1="50%" x2="70%" y2="70%" stroke="#D4AF37" stroke-width="1" />
-                                        </svg>
-                                    </div>
-                                    <!-- Center Core -->
-                                    <div class="relative w-24 h-24 rounded-full border border-brand-gold/50 flex items-center justify-center bg-brand-gold/5 shadow-[0_0_30px_rgba(212,175,55,0.2)]">
-                                        <div class="w-16 h-16 rounded-full border border-brand-light/30 flex items-center justify-center animate-[pulse_2s_ease-in-out_infinite]">
-                                            <div class="w-8 h-8 rounded-full bg-brand-gold shadow-[0_0_20px_rgba(212,175,55,0.8)]"></div>
-                                        </div>
-                                    </div>
-                                    <!-- Peripheral Nodes -->
-                                    <div class="absolute top-[20%] left-[20%] w-6 h-6 rounded-full border border-white/20 bg-dark-surface flex items-center justify-center"><div class="w-2 h-2 bg-white/50 rounded-full"></div></div>
-                                    <div class="absolute top-[30%] right-[20%] w-6 h-6 rounded-full border border-white/20 bg-dark-surface flex items-center justify-center"><div class="w-2 h-2 bg-brand-light rounded-full"></div></div>
-                                    <div class="absolute bottom-[20%] left-[30%] w-6 h-6 rounded-full border border-red-500/30 bg-dark-surface flex items-center justify-center"><div class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div></div>
-                                    <div class="absolute bottom-[30%] right-[30%] w-6 h-6 rounded-full border border-white/20 bg-dark-surface flex items-center justify-center"><div class="w-2 h-2 bg-white/50 rounded-full"></div></div>
-                                </div>
-
-                                <!-- Live Console -->
-                                <div class="h-1/2 bg-black p-6 font-mono text-[11px] text-slate-400 overflow-hidden flex flex-col gap-2">
-                                    <div class="flex items-center gap-2 text-brand-gold"><span class="w-2 h-2 bg-brand-gold rounded-full"></span> [CORE_RUNTIME] Active. Memory: 1.2GB/4GB</div>
-                                    <div class="text-slate-500">[08:42:01] Event detected: DirModified(/data/inbox)</div>
-                                    <div><span class="text-brand-light">[AGENT_DISPATCH]</span> Assigning task to DataExtractorAgent...</div>
-                                    <div>[DataExtractorAgent] Analyzing 4 new PDF files...</div>
-                                    <div class="text-red-400">[ERROR] Extraction failed on file_03.pdf (Malformed syntax)</div>
-                                    <div class="text-brand-gold">> [SELF_HEALING] Invoking OCR fallback strategy...</div>
-                                    <div class="text-brand-light animate-pulse">> [OCR_AGENT] Processing image buffer... 45%</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <h4 class="footer__heading">Produtos em Produção</h4>
+          <ul class="footer__list">
+            <li><a href="https://nexusesg360.app" target="_blank" rel="noopener noreferrer" class="footer__link">Nexus ESG 360 ↗</a></li>
+            <li><a href="https://www.iagastronomia.com.br" target="_blank" rel="noopener noreferrer" class="footer__link">IA Gastronomia ↗</a></li>
+            <li><a href="#case-gastrodata" class="footer__link">GastroData Brasil</a></li>
+            <li><a href="#case-sentinel-esg" class="footer__link">Sentinel ESG</a></li>
+          </ul>
         </div>
-    </section>
 
-    <!-- Keyframes for Custom Animations -->
-    <style>
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
-
-    <!-- Contact Section -->
-    <section id="contato" class="py-32 relative bg-dark-bg border-b border-brand-gold/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-16 items-center">
-
-                <div>
-                    <span class="inline-flex items-center gap-2 py-1 px-3 border-b border-brand-gold text-brand-light text-sm font-semibold tracking-[0.2em] uppercase mb-6">
-                        <span class="w-1.5 h-1.5 bg-brand-gold rounded-full"></span>
-                        Próximos Passos
-                    </span>
-                    <h2 class="font-serif text-4xl lg:text-6xl font-normal text-white mb-6 tracking-tight">
-                        Eleve o Nível do seu <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-brand-light to-brand-gold">Império</span>
-                    </h2>
-                    <p class="text-xl text-slate-400 mb-12 font-light">
-                        Pronto para transformar sua operação com tecnologia de ponta? Nossa equipe de engenharia está a postos para projetar a sua próxima vantagem competitiva.
-                    </p>
-
-                    <div class="space-y-8">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-xl mt-1">
-                                <i class="fas fa-rocket"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-serif text-white font-medium text-lg">Deploy Estratégico</h4>
-                                <p class="text-slate-400 text-sm font-light leading-relaxed">Arquiteturas prontas para escalar sem comprometer a performance ou a segurança.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 border border-brand-gold/30 flex items-center justify-center text-brand-gold text-xl mt-1">
-                                <i class="fas fa-shield-alt"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-serif text-white font-medium text-lg">Segurança de Nível Bancário</h4>
-                                <p class="text-slate-400 text-sm font-light leading-relaxed">Proteção de dados avançada e conformidade regulatória em todos os níveis do ecossistema.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-dark-surface border border-white/5 p-10 relative">
-                    <!-- Decorative Element -->
-                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-gold/5 rounded-full blur-3xl pointer-events-none"></div>
-
-                    <form id="contactForm" class="space-y-6 relative z-10">
-                        <div>
-                            <input type="text" id="name" required class="w-full bg-dark-bg border border-white/10 px-5 py-4 text-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-all rounded-none font-light" placeholder="Seu Nome / Empresa">
-                        </div>
-
-                        <div>
-                            <select id="service" class="w-full bg-dark-bg border border-white/10 px-5 py-4 text-slate-300 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-all appearance-none rounded-none font-light">
-                                <option value="" disabled selected>Selecione um Interesse</option>
-                                <option value="SaaS">Softwares Prontos (SaaS)</option>
-                                <option value="Desenvolvimento Customizado">Desenvolvimento Customizado</option>
-                                <option value="Infraestrutura e Dados">Infraestrutura e Dados</option>
-                                <option value="Consultoria">Consultoria Técnica e Arquitetura</option>
-                                <option value="Outro">Outro Assunto</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <textarea id="message" rows="4" class="w-full bg-dark-bg border border-white/10 px-5 py-4 text-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-all resize-none rounded-none font-light" placeholder="Conte-nos sobre seu desafio estratégico..."></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full bg-gradient-to-r from-[#25D366] to-[#128C7E] text-white font-medium py-4 transition-all flex items-center justify-center gap-3 hover:shadow-glow-gold rounded-none uppercase tracking-widest text-sm">
-                            <span class="flex items-center gap-2">
-                                <i class="fab fa-whatsapp text-xl"></i>
-                                Iniciar Atendimento VIP
-                            </span>
-                        </button>
-                    </form>
-                </div>
-
-            </div>
+        <div>
+          <h4 class="footer__heading">Navegação</h4>
+          <ul class="footer__list">
+            <li><a href="#portfolio" class="footer__link">Ecossistema</a></li>
+            <li><a href="#capacidades" class="footer__link">Capacidades</a></li>
+            <li><a href="#metodologia" class="footer__link">Metodologia</a></li>
+            <li><a href="#empresa" class="footer__link">Tese &amp; Empresa</a></li>
+          </ul>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer id="empresa" class="bg-[#030303] py-16 relative overflow-hidden">
-        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-gold/5 rounded-t-full blur-[150px] pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                <div>
-                     <div class="flex items-center gap-3 mb-6">
-                        <img src="assets/images/falcon-icon.svg" class="h-8 w-auto sepia-[0.3] hue-rotate-[-30deg] saturate-150 brightness-110" alt="Falcão Nexus Logo">
-                        <span class="font-serif text-white tracking-wider text-xl font-medium">FALCÃO NEXUS</span>
-                     </div>
-                     <p class="text-slate-500 text-sm font-light leading-relaxed max-w-xs">
-                        Tecnologia Corporativa & Inovação de Alto Desempenho. Elevando empresas através da engenharia de software no estado da arte.
-                     </p>
-                </div>
-                <div>
-                    <h4 class="font-serif text-white font-medium mb-6">Navegação</h4>
-                    <ul class="space-y-3 text-sm text-slate-500 font-light">
-                        <li><a href="#solucoes" class="hover:text-brand-gold transition-colors tracking-widest uppercase text-xs">Soluções</a></li>
-                        <li><a href="#produtos" class="hover:text-brand-gold transition-colors tracking-widest uppercase text-xs">Portfólio Próprio</a></li>
-                        <li><a href="#contato" class="hover:text-brand-gold transition-colors tracking-widest uppercase text-xs">Contato</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-serif text-white font-medium mb-6">Conexão Executiva</h4>
-                    <div class="flex gap-4">
-                         <a href="#" class="w-10 h-10 border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold/10 transition-all">
-                             <i class="fab fa-linkedin-in text-lg"></i>
-                         </a>
-                         <a href="#" class="w-10 h-10 border border-brand-gold/30 flex items-center justify-center text-brand-gold hover:bg-brand-gold/10 transition-all">
-                             <i class="fab fa-instagram text-lg"></i>
-                         </a>
-                    </div>
-                </div>
-            </div>
-            <div class="border-t border-brand-gold/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-600 tracking-widest uppercase">
-                <div>
-                    &copy; 2024 Falcão Nexus Tecnologia.
-                </div>
-                <div>
-                    Feito com excelência para forjar impérios.
-                </div>
-            </div>
+        <div>
+          <h4 class="footer__heading">Canais Diretos</h4>
+          <ul class="footer__list">
+            <li><a href="https://wa.me/5571991046882" target="_blank" rel="noopener noreferrer" class="footer__link">WhatsApp (71) 99104-6882 ↗</a></li>
+            <li><a href="https://github.com/Falconnet" target="_blank" rel="noopener noreferrer" class="footer__link">GitHub · Falconnet ↗</a></li>
+            <li><a href="#contato" class="footer__link">Solicitar Diagnóstico</a></li>
+          </ul>
         </div>
-    </footer>
+      </div>
 
-    <!-- Intersection Observer for Scroll Animations & Video Control -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // Video Control Logic
-            const video = document.getElementById('hero-video');
-            const videoBtn = document.getElementById('video-control-btn');
-            const icon = videoBtn?.querySelector('i');
+      <div class="footer__bottom">
+        <span>© 2026 Falcão Nexus Tecnologia Inova Simples (I.S.) · CNPJ 63.885.000/0001-36</span>
+        <span>Salvador, BA · Engenharia para decisões de alta consequência</span>
+      </div>
+    </div>
+  </footer>
 
-            if (video && videoBtn && icon) {
-                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  <!-- Technical Dossier Modal -->
+  <div class="modal-backdrop" id="dossier-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="sim-subtitle" id="modal-category" style="color:var(--gold-sovereign);margin-bottom:0.2rem;">DOSSIÊ TÉCNICO</div>
+          <h3 class="display-title" id="modal-title" style="font-size:2rem;">Plataforma</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Fechar dossiê técnico">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
 
-                if (prefersReducedMotion.matches) {
-                    video.removeAttribute('autoplay');
-                    video.pause();
-                    icon.classList.remove('fa-pause');
-                    icon.classList.add('fa-play');
-                    videoBtn.setAttribute('aria-label', 'Play Video');
-                }
+      <div class="modal-body">
+        <div>
+          <h4 class="modal-section-title">Visão Arquitetural</h4>
+          <p id="modal-summary" class="flagship-card__desc"></p>
+        </div>
 
-                videoBtn.addEventListener('click', () => {
-                    if (video.paused) {
-                        video.play();
-                        icon.classList.remove('fa-play');
-                        icon.classList.add('fa-pause');
-                        videoBtn.setAttribute('aria-label', 'Pause Video');
-                    } else {
-                        video.pause();
-                        icon.classList.remove('fa-pause');
-                        icon.classList.add('fa-play');
-                        videoBtn.setAttribute('aria-label', 'Play Video');
-                    }
-                });
-            }
+        <div>
+          <h4 class="modal-section-title">Pilares &amp; Entregas</h4>
+          <ul class="modal-highlights" id="modal-highlights"></ul>
+        </div>
 
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
+        <div>
+          <h4 class="modal-section-title">Stack &amp; Infraestrutura</h4>
+          <div class="tech-strip" id="modal-stack"></div>
+        </div>
+      </div>
 
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate-[slideUp_1s_ease-out_both]');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
+      <div class="modal-footer">
+        <span class="sim-subtitle" id="modal-status">Arquitetura Proprietária · Falcão Nexus</span>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary" id="modal-live-link" hidden>
+            Abrir em Produção ↗
+          </a>
+          <button type="button" class="btn btn--outline" id="modal-contact-btn">
+            Discutir Arquitetura Similar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            const animElements = document.querySelectorAll('section h2, section p, .grid > div, form');
-            animElements.forEach(el => {
-                el.style.opacity = '0';
-                observer.observe(el);
-            });
-        });
-
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const name = document.getElementById('name').value;
-            const service = document.getElementById('service').value;
-            const message = document.getElementById('message').value;
-
-            const phoneNumber = '5571991046882';
-
-            let text = `Olá! Me chamo *${name}*.\n`;
-            text += `Tenho interesse estratégico em: *${service}*.\n`;
-            if (message) {
-                text += `\nDetalhes: ${message}`;
-            }
-
-            const encodedText = encodeURIComponent(text);
-            const url = `https://wa.me/${phoneNumber}?text=${encodedText}`;
-
-            window.open(url, '_blank');
-        });
-    </script>
+  <script src="app.js" defer></script>
 </body>
 </html>

@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-    <path d="M20 5 L25 15 L20 35 L15 15 Z" fill="#3b82f6" />
-    <path d="M20 5 L35 15 L25 20 Z" fill="#06b6d4" />
-    <path d="M20 5 L5 15 L15 20 Z" fill="#06b6d4" />
+    <defs>
+        <linearGradient id="falcon-gold-main" x1="20" y1="4" x2="20" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F0DFB3"/>
+            <stop offset="55%" stop-color="#C8A24B"/>
+            <stop offset="100%" stop-color="#8F6D27"/>
+        </linearGradient>
+        <linearGradient id="falcon-gold-wing" x1="4" y1="15" x2="36" y2="20" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#C8A24B"/>
+            <stop offset="50%" stop-color="#E6D2A2"/>
+            <stop offset="100%" stop-color="#9A762B"/>
+        </linearGradient>
+    </defs>
+    <path d="M20 4.5 L25.5 15 L20 35.5 L14.5 15 Z" fill="url(#falcon-gold-main)"/>
+    <path d="M20 4.5 L36 14.5 L25.5 20.5 L22.5 14 Z" fill="url(#falcon-gold-wing)"/>
+    <path d="M20 4.5 L4 14.5 L14.5 20.5 L17.5 14 Z" fill="url(#falcon-gold-wing)"/>
 </svg>
